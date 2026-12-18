@@ -1,0 +1,79 @@
+.background-container {
+  position: fixed;
+  inset: 0;
+  background: #030706;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.animated-grid {
+  position: absolute;
+  inset: -40px;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+  animation: gridMove 12s linear infinite;
+}
+
+.green-glow,
+.blue-glow {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+.green-glow {
+  background: rgba(0, 255, 160, 0.13);
+  left: -20%;
+  top: 15%;
+}
+
+.blue-glow {
+  background: rgba(0, 128, 255, 0.15);
+  right: -20%;
+  top: 15%;
+}
+
+@keyframes gridMove {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(40px, 40px);
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-grid,
+  .green-glow,
+  .blue-glow {
+    animation: none;
+  }
+}
