@@ -1,0 +1,131 @@
+.name-container {
+  position: relative;
+  width: 90%;
+  margin: 0 auto;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.animated-name {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 0.22em;
+  font-family: Arial, sans-serif;
+  font-size: clamp(42px, 7.5vw, 145px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  color: #ffffff;
+  transform-style: preserve-3d;
+}
+
+.name-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.name-letter {
+  position: relative;
+  display: inline-block;
+  color: #64ffda;
+  transition: color 0.4s, text-shadow 0.4s;
+}
+
+/* Keep letter width stable during animation */
+
+.name-letter::before {
+  content: attr(data-letter);
+  visibility: hidden;
+}
+
+.letter-display {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+.name-letter.revealed {
+  color: #ffffff;
+}
+
+.name-letter:hover {
+  color: #64ffda;
+  text-shadow: 0 0 25px rgba(100, 255, 218, 0.8);
+}
+
+/* Floating coding symbols */
+
+.floating-code {
+  position: absolute;
+  font-family: monospace;
+  font-size: clamp(14px, 1.5vw, 25px);
+  font-weight: 700;
+  pointer-events: none;
+  animation: floatCode 4s ease-in-out infinite;
+}
+
+.code-one {
+  color: #008cff;
+  top: -35px;
+  right: 20%;
+}
+
+.code-two {
+  color: #64ffda;
+  top: -35px;
+  left: 10%;
+  animation-delay: -1s;
+}
+
+.code-three {
+  color: #008cff;
+  bottom: -35px;
+  left: 7%;
+  animation-delay: -2s;
+}
+
+.code-four {
+  color: #64ffda;
+  bottom: -35px;
+  right: 8%;
+  animation-delay: -3s;
+}
+
+@keyframes floatCode {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .animated-name {
+    font-size: clamp(38px, 10vw, 72px);
+    line-height: 1.15;
+  }
+
+  .floating-code {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-code {
+    animation: none;
+  }
+
+  .name-letter {
+    color: #ffffff;
+    transition: none;
+  }
+}

@@ -1,6 +1,7 @@
 import "./App.css";
 import BackgroundGrid from "./components/background/BackgroundGrid";
 import Navbar from "./components/layout/Navbar";
+import AnimatedName from "./components/hero/AnimatedName";
 
 function App() {
   return (
@@ -9,7 +10,10 @@ function App() {
       <Navbar />
 
       <main id="home" className="portfolio">
-        <h1>Vipin Kumar Singh</h1>
+        <AnimatedName />
+
+        <div className="avatar-space"></div>
+
         <p>Data Analyst & Software Engineer</p>
       </main>
     </>
