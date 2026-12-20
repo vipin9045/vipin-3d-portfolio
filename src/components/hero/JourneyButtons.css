@@ -1,0 +1,249 @@
+.journey-container {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  margin-top: -85px;
+  padding-bottom: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.journey-heading {
+  color: white;
+  font-size: clamp(12px, 1.2vw, 20px);
+  font-weight: 500;
+  letter-spacing: 10px;
+  text-align: center;
+
+  margin: 0 0 25px;
+
+  animation: journeyReveal 1s ease-out both;
+  animation-delay: 1.8s;
+}
+
+.journey-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 30px;
+  width: 75%;
+  max-width: 1200px;
+}
+
+.journey-btn {
+  position: relative;
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 18px;
+  padding: 18px 25px;
+
+  border-radius: 20px;
+
+  font-family: inherit;
+  font-size: clamp(20px, 2.4vw, 40px);
+  font-weight: 700;
+
+  color: white;
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+
+  animation: journeyReveal 1s ease-out backwards;
+  animation-delay: 2s;
+}
+
+/* Data Analyst Button */
+
+.analyst-btn {
+  background: rgba(0, 35, 25, 0.7);
+  border: 2px solid #45ffbd;
+
+  box-shadow:
+    0 0 12px #00ff9933,
+    0 0 30px #00ff9922,
+    inset 0 0 15px #00ff9911;
+}
+
+.analyst-btn:hover {
+  background: rgba(0, 100, 65, 0.65);
+
+  box-shadow:
+    0 0 20px #00ff9988,
+    0 0 50px #00ff9944,
+    inset 0 0 25px #00ff9933;
+
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Software Engineer Button */
+
+.engineer-btn {
+  background: rgba(0, 20, 45, 0.7);
+  border: 2px solid #45caff;
+
+  box-shadow:
+    0 0 12px #008cff44,
+    0 0 30px #008cff22,
+    inset 0 0 15px #008cff11;
+}
+
+.engineer-btn:hover {
+  background: rgba(0, 65, 130, 0.65);
+
+  box-shadow:
+    0 0 20px #008cff88,
+    0 0 50px #008cff44,
+    inset 0 0 25px #008cff33;
+
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Arrow Animation */
+
+.journey-arrow {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.analyst-btn .journey-arrow {
+  color: #64ffda;
+}
+
+.engineer-btn .journey-arrow {
+  color: #45caff;
+}
+
+.journey-btn:hover .journey-arrow {
+  transform: translateX(10px);
+}
+
+.journey-btn:active {
+  transform: scale(0.97);
+}
+
+.journey-btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+/* Entry Animation */
+
+@keyframes journeyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 900px) {
+  .journey-container {
+    margin-top: 30px;
+    padding-bottom: 40px;
+  }
+
+  .journey-heading {
+    letter-spacing: 5px;
+    font-size: 13px;
+  }
+
+  .journey-buttons {
+    flex-direction: column;
+    width: 85%;
+    gap: 18px;
+  }
+
+  .journey-btn {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 22px;
+    padding: 16px;
+    border-radius: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-heading,
+  .journey-btn,
+  .journey-arrow {
+    animation: none;
+    transition: none;
+  }
+}
+.journey-btn {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    translate 0.4s ease;
+}
+
+.journey-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.journey-btn:hover::before {
+  left: 140%;
+}
+
+.analyst-btn:hover {
+  translate: 0 -5px;
+  background: rgba(0, 255, 170, 0.12);
+  box-shadow:
+    0 0 20px #00ffaa55,
+    0 0 50px #00ffaa33;
+}
+
+.engineer-btn:hover {
+  translate: 0 -5px;
+  background: rgba(0, 170, 255, 0.12);
+  box-shadow:
+    0 0 20px #00aaff55,
+    0 0 50px #00aaff33;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-btn,
+  .journey-btn::before {
+    transition: none;
+  }
+
+  .journey-btn:hover {
+    translate: none;
+  }
+}

@@ -6,6 +6,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 3;
 }
 
 .animated-name {
@@ -31,7 +32,9 @@
   position: relative;
   display: inline-block;
   color: #64ffda;
-  transition: color 0.4s, text-shadow 0.4s;
+  transition:
+    color 0.4s,
+    text-shadow 0.4s;
 }
 
 /* Keep letter width stable during animation */
@@ -95,7 +98,8 @@
 }
 
 @keyframes floatCode {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.6;
   }

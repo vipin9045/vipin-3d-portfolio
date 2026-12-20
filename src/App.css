@@ -1,11 +1,13 @@
-.portfolio {
+.portfolio.portfolio {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 155px 0 60px;
+
+  padding: 100px 0 20px;
   text-align: center;
 }
 
@@ -28,5 +30,518 @@
 
   .avatar-space {
     height: 35vh;
+  }
+}
+/* STEP 4.7 — HERO ALIGNMENT */
+
+@media (min-width: 901px) {
+  .portfolio {
+    position: relative;
+    min-height: 100svh;
+    width: 100%;
+    padding: 10vh 0 4vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .name-container {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+  }
+
+  .excel-container {
+    position: absolute;
+    left: 7%;
+    top: 34%;
+    width: 26vw;
+    max-width: 420px;
+    z-index: 3;
+  }
+
+  .code-container {
+    position: absolute;
+    right: 7%;
+    top: 34%;
+    width: 26vw;
+    max-width: 420px;
+    z-index: 3;
+  }
+
+  .journey-container {
+    position: relative;
+    width: 100%;
+    margin-top: -12vh;
+    z-index: 5;
+    text-align: center;
+  }
+
+  .journey-heading {
+    font-size: clamp(12px, 1.2vw, 20px);
+    letter-spacing: 10px;
+    color: white;
+    margin-bottom: 25px;
+  }
+
+  .journey-buttons {
+    display: flex;
+    justify-content: center;
+    width: 72%;
+    max-width: 1200px;
+    margin: auto;
+    gap: 30px;
+  }
+
+  .journey-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 25px;
+    font-size: clamp(18px, 2vw, 36px);
+    font-weight: 800;
+  }
+}
+/* STEP 4.8 — FINAL UI POLISHING */
+
+@media (min-width: 901px) {
+  .portfolio {
+    padding-top: 7vh;
+    padding-bottom: 3vh;
+  }
+
+  .excel-container,
+  .code-container {
+    top: 35%;
+    scale: 0.88;
+    transform-origin: top center;
+  }
+
+  .excel-container {
+    left: 6%;
+  }
+
+  .code-container {
+    right: 6%;
+  }
+
+  .journey-container {
+    margin-top: -16vh;
+    z-index: 5;
+  }
+
+  .journey-heading {
+    font-size: clamp(14px, 1vw, 19px);
+    letter-spacing: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #ffffff;
+  }
+
+  .journey-buttons {
+    width: 70%;
+    max-width: 1300px;
+    gap: 32px;
+  }
+
+  .journey-btn {
+    padding: 14px 24px;
+    font-size: clamp(22px, 2vw, 36px);
+    border-radius: 20px;
+  }
+}
+.name-container {
+  position: relative;
+  z-index: 2;
+}
+.portfolio {
+  position: relative;
+  isolation: isolate;
+}
+/* FINAL DESKTOP ALIGNMENT */
+
+@media (min-width: 901px) {
+  main.portfolio {
+    box-sizing: border-box;
+    padding-top: 7vh;
+    padding-bottom: 3vh;
+  }
+
+  .portfolio .journey-container {
+    margin-top: -16vh;
+  }
+
+  .portfolio .journey-btn {
+    padding: 12px 22px;
+    font-size: clamp(22px, 2vw, 34px);
+  }
+}
+/* STEP 4.12 — MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+  main.portfolio {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-height: 100svh;
+
+    padding: 95px 12px 35px;
+    box-sizing: border-box;
+
+    overflow: hidden;
+  }
+
+  /* Animated name */
+
+  .portfolio .name-container {
+    order: 1;
+    width: 100%;
+    position: relative;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .portfolio .animated-name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    font-size: clamp(30px, 9.5vw, 72px);
+    line-height: 1.05;
+    text-align: center;
+    column-gap: 0.2em;
+  }
+
+  .portfolio .name-word {
+    white-space: nowrap;
+  }
+
+  /* Profile photo */
+
+  .portfolio .photo-container {
+    order: 2;
+    position: relative;
+
+    width: 100%;
+    height: clamp(300px, 45svh, 460px);
+
+    margin-top: -10px;
+    top: 0;
+    z-index: 4;
+  }
+
+  .portfolio .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Excel panel */
+
+  .portfolio .excel-container {
+    order: 3;
+    position: relative;
+    inset: auto;
+
+    width: 85%;
+    max-width: 380px;
+
+    margin: 20px auto;
+    scale: 1;
+  }
+
+  /* Coding panel */
+
+  .portfolio .code-container {
+    order: 4;
+    position: relative;
+    inset: auto;
+
+    width: 85%;
+    max-width: 380px;
+
+    margin: 20px auto;
+    scale: 1;
+  }
+
+  /* Journey section */
+
+  .portfolio .journey-container {
+    order: 5;
+    position: relative;
+
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+    z-index: 5;
+  }
+
+  .portfolio .journey-heading {
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .portfolio .journey-buttons {
+    display: flex;
+    flex-direction: column;
+
+    width: 92%;
+    max-width: 450px;
+
+    gap: 16px;
+    margin: 0 auto;
+  }
+
+  .portfolio .journey-btn {
+    width: 100%;
+    min-height: 58px;
+
+    padding: 15px 12px;
+
+    font-size: clamp(18px, 5vw, 25px);
+    border-radius: 16px;
+    box-sizing: border-box;
+  }
+}
+/* FINAL MOBILE HERO DESIGN */
+
+/* FINAL MOBILE HERO DESIGN */
+
+@media (max-width: 600px) {
+  main.portfolio.portfolio {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    grid-template-rows:
+      auto
+      35svh
+      clamp(140px, 21svh, 210px)
+      auto;
+
+    column-gap: 6vw;
+    row-gap: 1svh;
+
+    align-content: start;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100svh;
+
+    padding: 10svh 4vw 3svh;
+    box-sizing: border-box;
+
+    overflow: hidden;
+  }
+
+  /* NAME */
+
+  .portfolio .name-container {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    width: 100%;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .portfolio .animated-name {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+
+    font-size: 7.4vw;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    line-height: 1.1;
+    column-gap: 0.2em;
+  }
+
+  /* PHOTO */
+
+  .portfolio .photo-container {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    position: relative;
+    width: 100%;
+    height: 39svh;
+
+    margin: 0;
+    top: 0;
+    z-index: 3;
+  }
+
+  .portfolio .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* BOTH PANELS */
+
+  .portfolio .excel-container,
+  .portfolio .code-container {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    scale: 1;
+    z-index: 5;
+    box-sizing: border-box;
+  }
+
+  /* LEFT EXCEL */
+
+  .portfolio .excel-container {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  /* RIGHT CODING */
+
+  .portfolio .code-container {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  /* JOURNEY */
+
+  .portfolio .journey-container {
+    grid-column: 1 / -1;
+    grid-row: 4;
+
+    width: 100%;
+    margin: 2svh 0 0;
+    position: relative;
+    z-index: 6;
+  }
+
+  .portfolio .journey-heading {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin: 0 0 15px;
+    color: white;
+  }
+
+  .portfolio .journey-buttons {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 12px;
+    margin: 0 auto;
+  }
+
+  .portfolio .journey-btn {
+    width: 100%;
+    min-height: 48px;
+
+    font-size: 5vw;
+    font-weight: 800;
+
+    padding: 12px 8px;
+
+    border-radius: 14px;
+    box-sizing: border-box;
+  }
+}
+/* MOBILE EXCEL SIZE FIX */
+
+@media (max-width: 600px) {
+  main.portfolio .excel-container .excel-panel {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px !important;
+    box-sizing: border-box;
+    border-radius: 12px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transform: rotateZ(3deg) !important;
+  }
+
+  main.portfolio .excel-panel .excel-header {
+    font-size: 9px;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  main.portfolio .excel-panel .excel-logo {
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+
+  main.portfolio .excel-panel .excel-content {
+    display: grid;
+    grid-template-columns: 56fr 44fr;
+    gap: 3px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  main.portfolio .excel-panel table {
+    width: 100%;
+    height: 100%;
+    font-size: 6px;
+  }
+
+  main.portfolio .excel-panel td,
+  main.portfolio .excel-panel th {
+    padding: 1px;
+    line-height: 1;
+  }
+
+  main.portfolio .excel-panel .excel-chart {
+    width: 100%;
+    height: 65%;
+    gap: 2px;
+  }
+
+  main.portfolio .excel-panel .formula-bar {
+    font-size: 7px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 5px;
+  }
+
+  main.portfolio .excel-panel .floating-formula {
+    font-size: 6px;
+    padding: 3px;
+    right: 3px;
+    top: 32%;
+    animation: none;
+    border-width: 1px;
+  }
+}
+@media (max-width: 600px) {
+  .portfolio .code-two {
+    left: 25%;
+    top: -22px;
+    font-size: 11px;
+  }
+
+  .portfolio .code-one {
+    right: 25%;
+    top: -22px;
+    font-size: 11px;
   }
 }
