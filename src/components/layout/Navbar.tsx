@@ -5,33 +5,53 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${menuOpen ? "menu-open" : ""}`}>
+
       <a href="#home" className="logo">
         VK<span>.</span>
       </a>
 
       <button
         className="menu-toggle"
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle navigation"
+        onClick={() => setMenuOpen(true)}
+        aria-label="Open navigation"
         aria-expanded={menuOpen}
+        aria-controls="main-navigation"
       >
-        {menuOpen ? "✕" : "☰"}
+        ☰
       </button>
 
-      <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+      <nav
+        id="main-navigation"
+        className={`nav-links ${menuOpen ? "active" : ""}`}
+      >
         <a href="#about" onClick={() => setMenuOpen(false)}>
           About
         </a>
+
+        <span className="doom-divider" />
 
         <a href="#resume" onClick={() => setMenuOpen(false)}>
           Resume
         </a>
 
+        <span className="doom-divider" />
+
         <a href="#contact" onClick={() => setMenuOpen(false)}>
           Contact ↗
         </a>
+
+        <button
+          className="doom-close"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close navigation"
+        >
+          ✕
+        </button>
+
+        <div className="doom-energy" />
       </nav>
+
     </header>
   );
 }

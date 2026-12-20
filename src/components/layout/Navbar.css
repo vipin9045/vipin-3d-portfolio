@@ -20,7 +20,9 @@
   letter-spacing: -4px;
   color: #64ffda;
   text-decoration: none;
-  transition: transform 0.4s, text-shadow 0.4s;
+  transition:
+    transform 0.4s,
+    text-shadow 0.4s;
   animation: logoEntry 1.2s ease-out;
 }
 
@@ -112,54 +114,609 @@
 
 /* Mobile Menu */
 
-.menu-toggle {
+/* DOOMSDAY NAVIGATION */
+
+.menu-toggle,
+.doom-close,
+.doom-divider,
+.doom-energy {
   display: none;
-  background: none;
-  border: none;
-  color: #64ffda;
-  font-size: 28px;
-  cursor: pointer;
 }
 
 @media (max-width: 768px) {
   .navbar {
     height: 70px;
-    padding: 0 6%;
+    padding: 0 5%;
+    box-sizing: border-box;
   }
 
   .logo {
     font-size: 34px;
+    transition: opacity 0.3s;
   }
 
   .menu-toggle {
     display: block;
+    background: transparent;
+    border: none;
+    color: #64ffda;
+    font-size: 28px;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
   }
 
+  .menu-open .logo,
+  .menu-open .menu-toggle {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* Metallic Frame */
+
   .nav-links {
-    display: none;
     position: absolute;
-    top: 70px;
-    right: 5%;
-    width: 200px;
-    padding: 30px;
-    flex-direction: column;
-    gap: 25px;
-    background: rgba(3, 12, 15, 0.95);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(100, 255, 218, 0.2);
-    border-radius: 16px;
+    top: 10px;
+    left: 3%;
+
+    width: 94%;
+    height: 54px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    gap: 3px;
+    padding: 0 8px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+      135deg,
+      #66736e,
+      #172720 15%,
+      #07120e 40%,
+      #162b23 75%,
+      #71877f
+    );
+
+    clip-path: polygon(
+      5% 0,
+      95% 0,
+      100% 25%,
+      100% 75%,
+      95% 100%,
+      5% 100%,
+      0 75%,
+      0 25%
+    );
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: scaleX(0);
+    transform-origin: right center;
+
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s,
+      visibility 0s 0.5s;
   }
 
   .nav-links.active {
-    display: flex;
+    transform: scaleX(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  /* Inner Dark Metal */
+
+  .nav-links::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+
+    background:
+      repeating-linear-gradient(
+        125deg,
+        transparent 0px,
+        #ffffff04 1px,
+        transparent 3px
+      ),
+      linear-gradient(110deg, #082116, #060d0a, #071a19);
+
+    clip-path: inherit;
+
+    box-shadow:
+      inset 0 0 12px #00ff8833,
+      inset 0 2px 2px #00ff99;
+
+    pointer-events: none;
+  }
+
+  /* Navigation Text */
+
+  .nav-links a {
+    position: relative;
+    z-index: 2;
+
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 4vw, 17px);
+    font-weight: 700;
+    color: #f5f5eb;
+    white-space: nowrap;
+    padding: 10px 0;
+
+    animation: none;
+  }
+
+  .nav-links.active a {
+    animation: doomText 0.5s ease backwards;
+  }
+
+  .nav-links.active a:nth-of-type(1) {
+    animation-delay: 0.15s;
+  }
+
+  .nav-links.active a:nth-of-type(2) {
+    animation-delay: 0.25s;
+  }
+
+  .nav-links.active a:nth-of-type(3) {
+    animation-delay: 0.35s;
+  }
+
+  /* Glowing Diamonds */
+
+  .doom-divider {
+    display: block;
+    position: relative;
+
+    width: 5px;
+    height: 5px;
+
+    background: #64ffad;
+    transform: rotate(45deg);
+
+    box-shadow:
+      0 0 6px #00ff88,
+      0 0 12px #00ff88;
+  }
+
+  /* Hexagonal Close Button */
+
+  .doom-close {
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 3;
+
+    width: 40px;
+    height: 40px;
+
+    background: linear-gradient(135deg, #00ff88, #06492c, #00ff88);
+
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+
+    border: none;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+
+    text-shadow: 0 0 8px #00ff88;
+  }
+
+  /* Moving Energy Line */
+
+  .doom-energy {
+    display: block;
+    position: absolute;
+
+    bottom: 3px;
+    left: 0;
+    width: 40%;
+    height: 2px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #00ff88,
+      #ffffff,
+      #00ff88,
+      transparent
+    );
+
+    box-shadow: 0 0 10px #00ff88;
+    animation: doomEnergy 2.5s linear infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes doomEnergy {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes doomText {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo,
-  .nav-links a,
-  .nav-links a::after {
-    animation: none;
-    transition: none;
+  .navbar *,
+  .navbar *::after {
+    animation: none !important;
+    transition: none !important;
   }
+}
+/* DESKTOP DOOMSDAY NAVBAR */
+
+@media (min-width: 769px) {
+  .navbar {
+    height: 85px;
+    padding: 0 4%;
+    box-sizing: border-box;
+  }
+
+  /* Metallic Outer Frame */
+
+  .navbar .nav-links {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    width: clamp(420px, 36vw, 620px);
+    height: 60px;
+
+    padding: 0 25px;
+    gap: 15px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+      135deg,
+      #b4c9bf,
+      #284c3b 15%,
+      #00ff88 30%,
+      #172c23 45%,
+      #60756b 65%,
+      #00ff99 85%,
+      #a8bcb4
+    );
+
+    clip-path: polygon(
+      4% 0,
+      96% 0,
+      100% 30%,
+      100% 70%,
+      96% 100%,
+      4% 100%,
+      0 70%,
+      0 30%
+    );
+
+    animation: doomDesktopEntry 1s ease;
+  }
+
+  /* Inner Metal Texture */
+
+  .navbar .nav-links::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+
+    background:
+      repeating-linear-gradient(
+        125deg,
+        transparent 0px,
+        #ffffff06 1px,
+        transparent 3px
+      ),
+      linear-gradient(110deg, #082116, #050d09, #071a19);
+
+    clip-path: inherit;
+
+    box-shadow:
+      inset 0 0 20px #00ff8833,
+      inset 0 2px 2px #00ff99;
+
+    pointer-events: none;
+  }
+
+  /* Navigation Text */
+
+  .navbar .nav-links a {
+    position: relative;
+    z-index: 2;
+
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 1.2vw, 22px);
+    font-weight: 700;
+
+    color: #f5f5eb;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition:
+      color 0.3s ease,
+      text-shadow 0.3s ease,
+      scale 0.3s ease;
+  }
+
+  /* Hover Effect */
+
+  .navbar .nav-links a:hover {
+    color: #64ffad;
+    scale: 1.08;
+
+    text-shadow:
+      0 0 8px #00ff88,
+      0 0 18px #00ff8866;
+  }
+
+  .navbar .nav-links a::after {
+    display: none;
+  }
+
+  /* Glowing Diamonds */
+
+  .navbar .doom-divider {
+    display: block;
+    position: relative;
+
+    width: 7px;
+    height: 7px;
+
+    background: #c8ffe1;
+    transform: rotate(45deg);
+
+    box-shadow:
+      0 0 6px #00ff88,
+      0 0 15px #00ff88,
+      0 0 25px #00ff88;
+
+    animation: diamondPulse 2s ease-in-out infinite;
+  }
+
+  /* Moving Green Energy */
+
+  .navbar .doom-energy {
+    display: block;
+    position: absolute;
+
+    bottom: 3px;
+    left: 0;
+
+    width: 40%;
+    height: 2px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #00ff88,
+      #ffffff,
+      #00ff88,
+      transparent
+    );
+
+    box-shadow: 0 0 12px #00ff88;
+
+    animation: doomEnergy 3s linear infinite;
+    pointer-events: none;
+  }
+
+  .navbar .doom-close,
+  .navbar .menu-toggle {
+    display: none;
+  }
+}
+
+/* Diamond Animation */
+
+@keyframes diamondPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Cinematic Entry */
+
+@keyframes doomDesktopEntry {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+/* PORTFOLIO MATCHING DOOMSDAY THEME */
+
+.navbar .nav-links {
+  background: linear-gradient(
+    110deg,
+    #00ff99,
+    #23765b 20%,
+    #344b49 40%,
+    #142931 55%,
+    #175b91 80%,
+    #00bfff
+  );
+}
+
+/* Dark Glass Interior */
+
+.navbar .nav-links::before {
+  background:
+    repeating-linear-gradient(
+      125deg,
+      transparent 0px,
+      #ffffff04 1px,
+      transparent 3px
+    ),
+    linear-gradient(110deg, #031c13, #030909 50%, #031526);
+
+  box-shadow:
+    inset 12px 0 20px #00ff8818,
+    inset -12px 0 20px #008cff25;
+}
+
+/* Matching Typography */
+
+.navbar .nav-links a {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+/* About */
+
+.navbar .nav-links a:nth-of-type(1):hover {
+  color: #00ff99;
+  text-shadow: 0 0 14px #00ff99;
+}
+
+/* Resume */
+
+.navbar .nav-links a:nth-of-type(2):hover {
+  color: #64ffda;
+  text-shadow: 0 0 14px #64ffda;
+}
+
+/* Contact */
+
+.navbar .nav-links a:nth-of-type(3):hover {
+  color: #38b6ff;
+  text-shadow: 0 0 14px #008cff;
+}
+
+/* Green Diamond */
+
+.navbar .doom-divider:first-of-type {
+  background: #64ffad;
+
+  box-shadow:
+    0 0 5px #00ff88,
+    0 0 15px #00ff88;
+}
+
+/* Blue Diamond */
+
+.navbar .doom-divider:last-of-type {
+  background: #64dfff;
+
+  box-shadow:
+    0 0 5px #008cff,
+    0 0 15px #008cff;
+}
+
+/* Dual Energy Animation */
+
+.navbar .doom-energy {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00ff99,
+    #64ffda,
+    #ffffff,
+    #38b6ff,
+    #008cff,
+    transparent
+  );
+
+  box-shadow:
+    0 0 10px #00ff8877,
+    0 0 15px #008cff77;
+
+  animation: doomEnergy 3s linear infinite;
+}
+
+/* Mobile Close Button */
+
+@media (max-width: 768px) {
+  .navbar .doom-close {
+    background: linear-gradient(135deg, #00ff99, #063c38, #008cff);
+
+    color: #ffffff;
+    text-shadow: 0 0 8px #64ffda;
+  }
+}
+@media (min-width: 769px) {
+  .navbar {
+    height: 75px;
+  }
+
+  .navbar .nav-links {
+    width: clamp(380px, 30vw, 520px);
+    height: 48px;
+  }
+
+  .navbar .nav-links a {
+    font-size: clamp(15px, 1vw, 18px);
+  }
+
+  .navbar .doom-divider {
+    width: 5px;
+    height: 5px;
+  }
+
+  .navbar .nav-links::before {
+    inset: 2px;
+  }
+}
+/* TRANSPARENT DOOMSDAY NAVBAR */
+
+.navbar {
+  background: transparent;
+}
+
+.navbar .nav-links {
+  background: linear-gradient(
+    110deg,
+    rgba(0, 255, 153, 0.18),
+    rgba(0, 0, 0, 0.04),
+    rgba(0, 170, 255, 0.18)
+  );
+
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  box-shadow:
+    inset 0 0 15px #00ff8815,
+    inset 0 0 20px #008cff15;
+}
+
+.navbar .nav-links::before {
+  background: transparent;
+
+  box-shadow:
+    inset 0 1px 2px #00ff9977,
+    inset 0 -1px 2px #008cff77;
+}
+
+.navbar .nav-links a {
+  color: #ffffff;
+  text-shadow: 0 2px 5px #000000;
 }

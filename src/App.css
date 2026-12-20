@@ -545,3 +545,74 @@
     font-size: 11px;
   }
 }
+/* DESKTOP SCREEN ALIGNMENT */
+
+@media (min-width: 901px) {
+  main.portfolio.portfolio {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    padding: 9svh 0 3svh;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+
+  /* Animated Name */
+
+  .portfolio .name-container {
+    margin: 0;
+  }
+
+  .portfolio .animated-name {
+    font-size: min(7.5vw, 15svh);
+    line-height: 1;
+    margin: 0;
+  }
+
+  /* Profile Photo */
+
+  .portfolio .photo-container {
+    height: 65svh;
+    margin-top: -4svh;
+    top: 0;
+  }
+
+  /* Excel and Coding Panels */
+
+  .portfolio .excel-container,
+  .portfolio .code-container {
+    top: 34svh;
+    scale: 0.82;
+  }
+
+  /* Journey Buttons */
+
+  .portfolio .journey-container {
+    position: absolute;
+    bottom: 4svh;
+    left: 50%;
+    translate: -50% 0;
+
+    width: 100%;
+    margin: 0;
+    z-index: 6;
+  }
+
+  .portfolio .journey-heading {
+    margin: 0 0 2svh;
+    font-size: clamp(12px, 1vw, 18px);
+    letter-spacing: 10px;
+  }
+
+  .portfolio .journey-buttons {
+    width: 70%;
+    margin: auto;
+    gap: 30px;
+  }
+
+  .portfolio .journey-btn {
+    padding: 1.5svh 20px;
+    font-size: clamp(20px, 2vw, 34px);
+    min-height: 55px;
+  }
+}
