@@ -1,0 +1,25 @@
+.analyst-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(
+    ellipse at center,
+    #003b28,
+    #020807 75%
+  );
+  color: #64ffda;
+  text-align: center;
+}
+
+.analyst-page h1 {
+  font-size: clamp(36px, 7vw, 110px);
+  text-shadow: 0 0 30px #00ff8866;
+}
+
+.analyst-page p {
+  color: white;
+  font-size: 20px;
+  margin-top: 15px;
+}

@@ -1,0 +1,21 @@
+.engineer-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at center, #003263, #020710 75%);
+  color: #38b6ff;
+  text-align: center;
+}
+
+.engineer-page h1 {
+  font-size: clamp(36px, 7vw, 110px);
+  text-shadow: 0 0 30px #008cff66;
+}
+
+.engineer-page p {
+  color: white;
+  font-size: 20px;
+  margin-top: 15px;
+}
