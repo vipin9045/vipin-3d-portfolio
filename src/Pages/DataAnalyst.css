@@ -1,25 +1,289 @@
+/* DATA ANALYST PAGE */
+
 .analyst-page {
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(
-    ellipse at center,
-    #003b28,
-    #020807 75%
-  );
-  color: #64ffda;
-  text-align: center;
-}
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 
-.analyst-page h1 {
-  font-size: clamp(36px, 7vw, 110px);
-  text-shadow: 0 0 30px #00ff8866;
-}
+  background:
+    radial-gradient(ellipse at 20% 30%, #003b28, transparent 55%),
+    linear-gradient(135deg, #020807, #031510, #020807);
 
-.analyst-page p {
   color: white;
-  font-size: 20px;
-  margin-top: 15px;
+  font-family: Arial, sans-serif;
+}
+
+/* Background Grid */
+
+.analyst-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(#64ffda09 1px, transparent 1px),
+    linear-gradient(90deg, #64ffda09 1px, transparent 1px);
+
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* Navigation */
+
+.analyst-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 6%;
+}
+
+.analyst-logo {
+  color: #64ffda;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -4px;
+  text-decoration: none;
+}
+
+.analyst-logo span {
+  color: white;
+}
+
+.back-home {
+  color: #64ffda;
+  text-decoration: none;
+  border: 1px solid #64ffda70;
+  border-radius: 10px;
+  padding: 12px 22px;
+  background: #00ff9910;
+  transition: 0.3s ease;
+}
+
+.back-home:hover {
+  background: #00ff9925;
+  box-shadow: 0 0 20px #00ff9940;
+}
+
+/* Hero Section */
+
+.analyst-hero {
+  text-align: center;
+  padding: 7vh 5% 6vh;
+  animation: analystEntry 1s ease-out;
+}
+
+.analyst-label {
+  color: #64ffda;
+  font-size: 13px;
+  letter-spacing: 6px;
+  font-weight: 600;
+}
+
+.analyst-hero h1 {
+  font-size: clamp(46px, 8vw, 140px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.analyst-hero h1 span {
+  background: linear-gradient(90deg, #00ff99, #64ffda);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 20px #00ff9935);
+}
+
+.analyst-hero p {
+  color: #b9d5ce;
+  font-size: clamp(16px, 1.5vw, 24px);
+  line-height: 1.6;
+}
+
+/* Technical Skills */
+
+.analyst-skills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.analyst-skills span {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: 1px solid #00ff9950;
+  background: #00ff9909;
+  color: #64ffda;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.analyst-skills span:hover {
+  transform: translateY(-5px);
+  background: #00ff9918;
+  box-shadow: 0 0 20px #00ff9930;
+}
+
+/* Experience Section */
+
+.analyst-experience {
+  width: 88%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.analyst-experience h2 {
+  text-align: center;
+  font-size: clamp(28px, 3vw, 46px);
+  margin-bottom: 30px;
+}
+
+/* Flipkart Experience Card */
+
+.experience-card {
+  position: relative;
+  padding: 35px;
+
+  background: linear-gradient(135deg, #00ff9910, #001e1790);
+
+  border: 1px solid #00ff9960;
+  border-radius: 22px;
+  backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 0 30px #00ff9910,
+    inset 0 0 20px #00ff9908;
+
+  transition: 0.4s ease;
+}
+
+.experience-card:hover {
+  border-color: #64ffda;
+  box-shadow: 0 0 35px #00ff9925;
+}
+
+.experience-card h3 {
+  color: #64ffda;
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.experience-card p {
+  color: #d1e8e2;
+  font-size: 18px;
+}
+
+/* Analysis Topics */
+
+.analysis-topics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.analysis-topics span {
+  display: grid;
+  place-items: center;
+
+  padding: 20px 12px;
+  text-align: center;
+
+  border: 1px solid #64ffda35;
+  border-radius: 12px;
+  background: #001a1490;
+  color: white;
+  font-weight: 600;
+}
+
+/* Entry Animation */
+
+@keyframes analystEntry {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .analyst-navbar {
+    padding: 18px 5%;
+  }
+
+  .analyst-logo {
+    font-size: 34px;
+  }
+
+  .back-home {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  .analyst-hero {
+    padding: 6vh 4%;
+  }
+
+  .analyst-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .analyst-hero h1 {
+    font-size: 11vw;
+    letter-spacing: -1px;
+  }
+
+  .analyst-skills {
+    gap: 10px;
+  }
+
+  .analyst-skills span {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .experience-card {
+    padding: 20px;
+  }
+
+  .experience-card h3 {
+    font-size: 26px;
+  }
+
+  .experience-card p {
+    font-size: 15px;
+  }
+
+  .analysis-topics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .analysis-topics span {
+    font-size: 13px;
+    padding: 16px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analyst-hero {
+    animation: none;
+  }
 }
