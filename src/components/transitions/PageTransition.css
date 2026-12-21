@@ -1,0 +1,164 @@
+/* CINEMATIC TRANSITION */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #020807;
+  overflow: hidden;
+  perspective: 900px;
+  opacity: 0;
+}
+
+/* DATA ANALYST THEME */
+
+.page-transition.analyst {
+  --energy: #00ff99;
+  --glow: #004b32;
+  --grid: #00ff9920;
+}
+
+/* SOFTWARE ENGINEER THEME */
+
+.page-transition.engineer {
+  --energy: #00bfff;
+  --glow: #00366b;
+  --grid: #00bfff20;
+}
+
+/* ENERGY BACKGROUND */
+
+.transition-energy {
+  position: absolute;
+
+  width: 100vmax;
+  height: 100vmax;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    var(--glow),
+    #020807 60%
+  );
+
+  transform: scale(0);
+}
+
+/* DIGITAL GRID */
+
+.transition-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      var(--grid) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--grid) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+/* 3D TUNNEL RINGS */
+
+.tunnel-ring {
+  position: absolute;
+
+  width: 35vmax;
+  height: 35vmax;
+
+  border: 2px solid var(--energy);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 15px var(--energy),
+    inset 0 0 15px var(--energy);
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* PARTICLES */
+
+.particle-container {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.digital-particle {
+  position: absolute;
+
+  font-family: monospace;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 700;
+
+  color: var(--energy);
+  text-shadow: 0 0 12px var(--energy);
+
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* MAIN TITLE */
+
+.transition-title {
+  position: relative;
+  z-index: 5;
+
+  color: white;
+  font-size: clamp(24px, 5.5vw, 105px);
+  font-weight: 900;
+
+  letter-spacing: 4px;
+  text-align: center;
+
+  text-shadow:
+    0 0 15px var(--energy),
+    0 0 40px var(--energy),
+    0 0 80px var(--energy);
+
+  opacity: 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .transition-title {
+    font-size: 7vw;
+    letter-spacing: 2px;
+    padding: 10px;
+  }
+
+  .digital-particle {
+    font-size: 12px;
+  }
+
+  .tunnel-ring {
+    width: 45vmax;
+    height: 45vmax;
+    border-width: 1px;
+  }
+
+  .transition-grid {
+    background-size: 30px 30px;
+  }
+}

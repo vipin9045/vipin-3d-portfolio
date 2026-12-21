@@ -247,3 +247,9 @@
     translate: none;
   }
 }
+/* Prevent multiple clicks during transition */
+
+.journey-btn:disabled {
+  cursor: wait;
+  pointer-events: none;
+}
