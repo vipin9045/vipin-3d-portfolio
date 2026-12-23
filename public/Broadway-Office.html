@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadway | Office Experience</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#030609;
+  color:white;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+
+.office{
+  position:relative;
+  height:100dvh;
+  perspective:1200px;
+  overflow:hidden;
+}
+
+.photo{
+  position:absolute;
+  inset:0;
+  background:url('/images/broadway/office-final.png') center center/cover;
+  animation:camera 9s ease-in-out forwards;
+  filter:brightness(1.08) contrast(1.06) saturate(1.08);
+  image-rendering:auto;
+}
+
+@keyframes camera{
+  from{transform:scale(1)}
+  to{transform:scale(1.05) translateX(0%)}
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,
+  rgba(0,12,25,.78),
+  rgba(0,12,25,.20),
+  rgba(0,0,0,0));
+}
+
+.intro{
+  position:absolute;
+  left:7%;
+  top:50%;
+  transform:translateY(-50%);
+  max-width:500px;
+  transition:opacity 1s;
+}
+
+.label{
+  color:#40ceff;
+  font-size:14px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(36px,5vw,76px);
+  margin:20px 0;
+  line-height:1.05;
+}
+
+p{
+  color:#d5dfed;
+  font-size:18px;
+  line-height:1.7;
+}
+
+.role{
+  color:#55d8ff;
+  font-size:21px;
+  margin-bottom:18px;
+}
+
+.monitor{
+  position:absolute;
+  width:min(1000px,90%);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%)
+  rotateY(-18deg) scale(.65);
+  opacity:0;
+  transition:all 1.6s ease;
+  background:#10161f;
+  border:12px solid #242b35;
+  border-radius:20px;
+  box-shadow:0 35px 100px #000;
+  max-height:85dvh;
+  overflow:auto;
+}
+
+.monitor.show{
+  opacity:1;
+  transform:translate(-50%,-50%)
+  rotateY(0deg) scale(1);
+}
+
+.screen{
+  padding:28px;
+  min-height:360px;
+}
+
+.toolbar{
+  padding:17px 24px;
+  background:#107c41;
+  font-weight:bold;
+  font-size:18px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:25px;
+  background:#fff;
+  color:#17202a;
+}
+
+th,td{
+  padding:15px;
+  border:1px solid #ccd3dc;
+  text-align:left;
+}
+
+th{
+  background:#dcefe3;
+}
+
+tr{
+  animation:appear .5s both;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.error{
+  background:#ffc9c9;
+  color:#a20000;
+}
+
+pre{
+  font-family:Consolas,monospace;
+  color:#7ee787;
+  font-size:clamp(12px,1.6vw,20px);
+  line-height:2;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:24px 0;
+}
+
+.metric{
+  background:#202b3b;
+  padding:20px;
+  border-radius:12px;
+}
+
+.metric strong{
+  display:block;
+  font-size:clamp(22px,3vw,36px);
+  margin-top:12px;
+  color:#ffcc26;
+}
+
+.bar{
+  margin:20px 0;
+}
+
+.bar div{
+  height:22px;
+  margin-top:8px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#ff0033,#ff5274);
+  animation:grow 1.5s ease forwards;
+  transform-origin:left;
+}
+
+@keyframes grow{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+
+.sample{
+  color:#97a7bb;
+  font-size:12px;
+  margin-top:20px;
+}
+
+@media(max-width:650px){
+  .intro{
+    left:6%;
+    right:6%;
+    top:68%;
+  }
+
+  .photo{
+    background-position:65% center;
+  }
+
+  .overlay{
+    background:linear-gradient(
+      transparent,#020b18 95%
+    );
+  }
+
+  .screen{
+    padding:12px;
+    min-height:300px;
+  }
+
+  th,td{
+    padding:7px;
+    font-size:11px;
+  }
+
+  .metrics{
+    gap:6px;
+  }
+
+  .metric{
+    padding:9px;
+    font-size:11px;
+  }
+
+  p{
+    font-size:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="office">
+
+  <div class="photo" id="photo"></div>
+  <div class="overlay"></div>
+
+  <div class="intro" id="intro">
+    <div class="label">BROADWAY INFOTECH</div>
+    <h1>My Office<br>Experience</h1>
+    <div class="role">Graduate Engineer Trainee</div>
+    <p>
+      At Broadway Infotech, I worked on Premier Tickets,
+      validating booking records, identifying discrepancies
+      and coordinating with developers to resolve issues.
+    </p>
+  </div>
+
+  <div class="monitor" id="monitor">
+    <div class="toolbar" id="toolbar"></div>
+    <div class="screen" id="screen"></div>
+  </div>
+
+</div>
+
+<script>
+const monitor = document.getElementById("monitor");
+const screen = document.getElementById("screen");
+const toolbar = document.getElementById("toolbar");
+
+function excel(){
+  document.getElementById("intro").style.opacity="0";
+  document.getElementById("photo").style.filter=
+    "brightness(.3) blur(5px)";
+
+  monitor.classList.add("show");
+
+  toolbar.textContent="Excel | Booking Data Review";
+
+  screen.innerHTML=`
+    <h2>Booking Validation</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Event</th>
+          <th>Amount</th>
+          <th>Payment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>PT101</td><td>Music</td><td>$120</td><td>Paid</td></tr>
+        <tr><td>PT102</td><td>Comedy</td><td>$80</td><td>Paid</td></tr>
+        <tr><td>PT103</td><td>Concert</td><td>$150</td><td>Missing</td></tr>
+        <tr><td>PT101</td><td>Music</td><td>$120</td><td>Paid</td></tr>
+        <tr><td>PT104</td><td>Concert</td><td>$200</td><td>Paid</td></tr>
+      </tbody>
+    </table>
+    <div class="sample">Sample booking data</div>
+  `;
+
+  screen.querySelectorAll("tbody tr").forEach((row,i)=>{
+    row.style.animationDelay=(i*.45)+"s";
+  });
+
+  setTimeout(()=>{
+    const rows=screen.querySelectorAll("tbody tr");
+    rows[2].classList.add("error");
+    rows[3].classList.add("error");
+  },3200);
+}
+
+function python(){
+  toolbar.style.background="#254975";
+  toolbar.textContent="Python | Data Quality Analysis";
+
+  screen.innerHTML=`
+    <pre id="code"></pre>
+    <div class="sample">Python workflow simulation</div>
+  `;
+
+  const code=`import pandas as pd
+
+df = pd.read_csv("bookings.csv")
+
+df = df.drop_duplicates("Booking ID")
+
+verified = df[df["Payment"] == "Paid"]
+
+print(verified["Amount"].sum())
+
+# Duplicate bookings removed: 1
+# Missing payments flagged: 1
+# Verified revenue: $400`;
+
+  let i=0;
+  const typing=setInterval(()=>{
+    document.getElementById("code").textContent=
+      code.slice(0,++i);
+
+    if(i>=code.length) clearInterval(typing);
+  },22);
+}
+
+function dashboard(){
+  toolbar.style.background="#f2c811";
+  toolbar.style.color="#111";
+  toolbar.textContent="Power BI | Booking Dashboard";
+
+  screen.innerHTML=`
+    <h2>Premier Tickets</h2>
+
+    <div class="metrics">
+      <div class="metric">
+        Revenue
+        <strong>$400</strong>
+      </div>
+      <div class="metric">
+        Verified
+        <strong>3</strong>
+      </div>
+      <div class="metric">
+        Flagged
+        <strong>2</strong>
+      </div>
+    </div>
+
+    <h3>Verified Revenue by Event</h3>
+
+    <div class="bar">
+      Concert — $200
+      <div style="width:100%"></div>
+    </div>
+
+    <div class="bar">
+      Music — $120
+      <div style="width:60%"></div>
+    </div>
+
+    <div class="bar">
+      Comedy — $80
+      <div style="width:40%"></div>
+    </div>
+
+    <div class="sample">
+      Sample data | Power BI dashboard simulation
+    </div>
+  `;
+}
+
+setTimeout(excel,7000);
+setTimeout(python,14000);
+setTimeout(dashboard,22000);
+
+setTimeout(()=>{
+  window.parent.postMessage(
+    "broadway-office-complete",
+    window.location.origin
+  );
+},30000);
+</script>
+
+</body>
+</html>
+
+
+
+

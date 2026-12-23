@@ -1,0 +1,232 @@
+/* ANALYST 3D CHART */
+
+.analyst-chart {
+  position: absolute;
+  left: 1.5%;
+  top: 15%;
+
+  width: 19vw;
+  max-width: 360px;
+
+  z-index: 1;
+  pointer-events: none;
+
+  perspective: 1000px;
+
+  animation: analystChartFloat 6s ease-in-out infinite;
+}
+
+/* Chart */
+
+.analyst-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  transform: rotateY(12deg) rotateZ(-3deg);
+
+  filter: drop-shadow(0 0 12px #00ff9940);
+}
+
+/* 3D Bars */
+
+.analyst-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+
+  animation:
+    analystBarGrow 3s ease-in-out infinite alternate;
+}
+
+/* Animated Growth Line */
+
+.analyst-growth-line {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+
+  animation:
+    analystDrawLine 5s ease-in-out infinite;
+}
+
+/* Glowing Data Points */
+
+.analyst-point {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation:
+    analystPointPulse 2s ease-in-out infinite;
+}
+
+/* Excel Formulas */
+
+.chart-formula {
+  position: absolute;
+  color: #64ffda;
+
+  font-family: "Courier New", monospace;
+  font-size: clamp(11px, 1vw, 17px);
+  font-weight: bold;
+
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 8px #00ff9970,
+    0 0 20px #00ff9940;
+
+  animation:
+    analystFormulaFloat 5s ease-in-out infinite;
+}
+
+.formula-one {
+  top: -12%;
+  left: 6%;
+  transform: rotate(-8deg);
+}
+
+.formula-two {
+  top: 2%;
+  left: 12%;
+  animation-delay: 1.5s;
+}
+
+/* Neon Floor Reflection */
+
+.analyst-chart-reflection {
+  position: absolute;
+
+  bottom: 3%;
+  left: 0;
+
+  width: 100%;
+  height: 35px;
+
+  background: radial-gradient(
+    ellipse,
+    #00ff9970,
+    #00ff9925,
+    transparent 75%
+  );
+
+  filter: blur(12px);
+
+  transform: rotate(-3deg);
+}
+
+/* Bar Animation */
+
+@keyframes analystBarGrow {
+  from {
+    transform: scaleY(0.65);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Line Animation */
+
+@keyframes analystDrawLine {
+  0% {
+    stroke-dashoffset: 600;
+  }
+
+  55%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 600;
+  }
+}
+
+/* Point Animation */
+
+@keyframes analystPointPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* Floating Chart */
+
+@keyframes analystChartFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Formula Animation */
+
+@keyframes analystFormulaFloat {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.65;
+  }
+
+  50% {
+    translate: 0 -8px;
+    opacity: 1;
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .analyst-chart {
+    width: 17vw;
+    left: 1%;
+    top: 180px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .analyst-chart {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 42%;
+    max-width: 200px;
+
+    margin: 45px 0 15px 5%;
+  }
+
+  .chart-formula {
+    font-size: 9px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .analyst-chart,
+  .analyst-bar,
+  .analyst-growth-line,
+  .analyst-point,
+  .chart-formula {
+    animation: none;
+  }
+
+  .analyst-growth-line {
+    stroke-dashoffset: 0;
+  }
+}

@@ -287,3 +287,46 @@
     animation: none;
   }
 }
+/* Desktop Chart Alignment */
+
+@media (min-width: 769px) {
+  .analyst-hero h1 {
+    font-size: clamp(40px, 6.5vw, 115px);
+    letter-spacing: -2px;
+  }
+
+  .analyst-hero {
+    padding-left: 20%;
+    padding-right: 20%;
+  }
+
+  .analyst-hero h1 {
+    white-space: nowrap;
+  }
+}
+/* CINEMATIC ANALYST BACKGROUND */
+
+main.analyst-page {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(ellipse at 12% 30%, #00332270, transparent 40%),
+    radial-gradient(ellipse at 90% 30%, #00363955, transparent 38%), #010706;
+}
+
+main.analyst-page::before {
+  opacity: 0.35;
+}
+
+.analyst-navbar,
+.analyst-hero,
+.analyst-experience {
+  position: relative;
+  z-index: 2;
+}
+
+.analyst-chart,
+.donut-container {
+  z-index: 1;
+}

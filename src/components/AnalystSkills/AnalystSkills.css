@@ -1,0 +1,359 @@
+/* TECHNICAL SKILLS */
+
+.technical-skills {
+  position: relative;
+  width: 100%;
+  margin-top: 35px;
+  z-index: 5;
+}
+
+.technical-skills-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  perspective: 1000px;
+}
+
+/* Individual Skill Colours */
+
+.excel-skill {
+  --skill-color: #21d477;
+  --skill-glow: #00ff9940;
+}
+
+.sql-skill {
+  --skill-color: #38b6ff;
+  --skill-glow: #008cff40;
+}
+
+.powerbi-skill {
+  --skill-color: #ffca28;
+  --skill-glow: #ffca2840;
+}
+
+.python-skill {
+  --skill-color: #ffda44;
+  --skill-glow: #389fff40;
+}
+
+/* Glass Buttons */
+
+.technical-skill-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  min-width: 145px;
+  min-height: 64px;
+
+  padding: 12px 24px;
+
+  background: linear-gradient(
+    135deg,
+    #00342595,
+    #00171095
+  );
+
+  border: 1px solid #64ffda70;
+  border-radius: 12px;
+
+  backdrop-filter: blur(12px);
+
+  color: white;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 0 15px #00ff9910,
+    0 0 12px #00ff9910;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Moving Shine */
+
+.technical-skill-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff25,
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  transition: left 0.6s ease;
+}
+
+.technical-skill-card:hover::before {
+  left: 150%;
+}
+
+/* Skill Icons */
+
+.technical-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 34px;
+
+  color: var(--skill-color);
+
+  filter: drop-shadow(
+    0 0 6px var(--skill-glow)
+  );
+
+  transition: transform 0.4s ease;
+}
+
+/* Python Dual Colour */
+
+.python-skill .technical-icon {
+  color: #ffd747;
+
+  filter: drop-shadow(
+    2px 2px 3px #3776ab
+  );
+}
+
+/* Skill Names */
+
+.technical-name {
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  color: #ffffff;
+}
+
+/* 3D Hover Effect */
+
+.technical-skill-card:hover {
+  transform:
+    translateY(-7px)
+    rotateX(10deg)
+    scale(1.04);
+
+  border-color: var(--skill-color);
+
+  box-shadow:
+    0 0 20px var(--skill-glow),
+    inset 0 0 18px var(--skill-glow);
+}
+
+.technical-skill-card:hover .technical-icon {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+/* Selected Button */
+
+.technical-skill-card.skill-active {
+  border-color: var(--skill-color);
+
+  box-shadow:
+    0 0 25px var(--skill-glow),
+    inset 0 0 20px var(--skill-glow);
+}
+
+.technical-skill-card:focus-visible {
+  outline: 2px solid var(--skill-color);
+  outline-offset: 5px;
+}
+
+/* Information Panel */
+
+.skill-information {
+  position: relative;
+
+  max-width: 750px;
+  margin: 30px auto 0;
+  padding: 30px;
+
+  border: 1px solid var(--skill-color);
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #071d19ee,
+    #030e12ee
+  );
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 0 30px var(--skill-glow),
+    inset 0 0 20px #ffffff05;
+
+  animation: skillPanelEntry 0.45s ease;
+}
+
+.skill-detail-icon {
+  color: var(--skill-color);
+  font-size: 48px;
+
+  margin-bottom: 12px;
+}
+
+.skill-information h3 {
+  font-size: 26px;
+  color: var(--skill-color);
+  margin-bottom: 12px;
+}
+
+.skill-information p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #c9e0dc;
+}
+
+/* Topics */
+
+.skill-topics {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.skill-topics span {
+  padding: 8px 14px;
+
+  background: #ffffff08;
+
+  border: 1px solid #ffffff25;
+  border-radius: 8px;
+
+  color: white;
+  font-size: 14px;
+}
+
+/* Close Button */
+
+.skill-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 40px;
+  height: 40px;
+
+  background: transparent;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+
+  color: white;
+  font-size: 25px;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.skill-close:hover {
+  color: var(--skill-color);
+  border-color: var(--skill-color);
+
+  transform: rotate(90deg);
+}
+
+/* Panel Entry Animation */
+
+@keyframes skillPanelEntry {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .technical-skills {
+    margin-top: 25px;
+  }
+
+  .technical-skills-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+    width: 94%;
+    margin: auto;
+  }
+
+  .technical-skill-card {
+    min-width: 0;
+    min-height: 55px;
+
+    padding: 10px;
+    gap: 10px;
+
+    border-radius: 10px;
+  }
+
+  .technical-icon {
+    font-size: 27px;
+  }
+
+  .technical-name {
+    font-size: 15px;
+  }
+
+  .skill-information {
+    padding: 25px 15px;
+  }
+
+  .skill-information h3 {
+    font-size: 22px;
+  }
+
+  .skill-information p {
+    font-size: 14px;
+  }
+
+  .skill-topics span {
+    font-size: 12px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .technical-skill-card,
+  .technical-skill-card::before,
+  .technical-icon,
+  .skill-information,
+  .skill-close {
+    animation: none;
+    transition: none;
+  }
+}
