@@ -43,9 +43,8 @@ export default function BroadwayCards() {
     function handleMessage(event: MessageEvent) {
       if (event.origin !== window.location.origin) return;
 
-      const frame = document.querySelector<HTMLIFrameElement>(
-        ".bw-modal iframe"
-      );
+      const frame =
+        document.querySelector<HTMLIFrameElement>(".bw-modal iframe");
 
       if (
         frame &&
@@ -62,7 +61,6 @@ export default function BroadwayCards() {
       window.removeEventListener("message", handleMessage);
     };
   }, [active]);
-
 
   return (
     <div className="bw-section">
@@ -83,9 +81,7 @@ export default function BroadwayCards() {
             <span className="bw-icon">{card.icon}</span>
             <strong>{card.title}</strong>
             <p>{card.description}</p>
-            <span className="bw-action">
-              {card.action} &rarr;
-            </span>
+            <span className="bw-action">{card.action} &rarr;</span>
           </button>
         ))}
       </div>
@@ -114,11 +110,27 @@ export default function BroadwayCards() {
               title="Broadway Office Experience"
               allowFullScreen
             />
+          ) : active === 1 ? (
+            <iframe
+              src="/Broadway-Experience.html"
+              title="Premier Tickets Booking Analysis"
+              allowFullScreen
+            />
+          ) : active === 2 ? (
+            <iframe
+              src="/Broadway-Experience.html?section=validation"
+              title="Premier Tickets Data Validation"
+              allowFullScreen
+            />
+          ) : active === 3 ? (
+            <iframe
+              src="/Broadway-Experience.html?section=issues"
+              title="Premier Tickets Issue Reporting"
+              allowFullScreen
+            />
           ) : (
             <div className="bw-detail">
-              <span className="bw-icon">
-                {cards[active].icon}
-              </span>
+              <span className="bw-icon">{cards[active].icon}</span>
               <h2>{cards[active].title}</h2>
               <p>{cards[active].description}</p>
             </div>
@@ -128,4 +140,3 @@ export default function BroadwayCards() {
     </div>
   );
 }
-
