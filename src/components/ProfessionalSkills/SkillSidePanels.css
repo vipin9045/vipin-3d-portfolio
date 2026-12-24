@@ -1,0 +1,289 @@
+/* =================================
+   PROFESSIONAL SKILLS SIDE PANELS
+================================= */
+
+.skill-side-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.skill-engine {
+  position: absolute;
+  top: 350px;
+
+  width: clamp(140px, 13vw, 240px);
+  box-sizing: border-box;
+  padding: 18px;
+
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--engine-color) 7%, #071019),
+    rgba(5, 10, 18, 0.75)
+  );
+
+  border: 1px solid color-mix(in srgb, var(--engine-color) 25%, transparent);
+
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.4),
+    0 0 25px color-mix(in srgb, var(--engine-color) 10%, transparent);
+
+  transform-style: preserve-3d;
+}
+
+/* LEFT ENGINE */
+
+.analytics-engine {
+  left: 2%;
+  animation: analyticsEngineFloat 6s ease-in-out infinite;
+}
+
+/* RIGHT ENGINE */
+
+.code-engine {
+  right: 2%;
+  animation: codeEngineFloat 6s ease-in-out infinite;
+}
+
+/* 3D Floating Animation */
+
+@keyframes analyticsEngineFloat {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateY(12deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(1000px) rotateY(8deg) translateY(-12px);
+  }
+}
+
+@keyframes codeEngineFloat {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateY(-12deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(1000px) rotateY(-8deg) translateY(-12px);
+  }
+}
+
+/* Engine Status */
+
+.engine-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--engine-color);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.engine-status-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  background: var(--engine-color);
+  box-shadow: 0 0 10px var(--engine-color);
+
+  animation: enginePulse 2s infinite;
+}
+
+@keyframes enginePulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.skill-engine h3 {
+  margin: 18px 0;
+
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Animated Analytics Chart */
+
+.engine-chart {
+  height: 130px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 7px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.engine-chart-bar {
+  flex: 1;
+
+  border-radius: 4px 4px 0 0;
+
+  background: linear-gradient(to top, transparent, var(--engine-color));
+
+  box-shadow: 0 0 12px color-mix(in srgb, var(--engine-color) 25%, transparent);
+
+  transform-origin: bottom;
+
+  animation: engineBarMotion 3s ease-in-out infinite;
+}
+
+@keyframes engineBarMotion {
+  0%,
+  100% {
+    transform: scaleY(0.65);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Floating Code Symbol */
+
+.engine-code-symbol {
+  height: 130px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--engine-color);
+  font-size: 52px;
+  font-weight: 700;
+
+  text-shadow:
+    0 0 15px var(--engine-color),
+    0 0 35px var(--engine-color);
+
+  animation: engineSymbolFloat 4s ease-in-out infinite;
+}
+
+@keyframes engineSymbolFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(-15deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotateY(15deg);
+  }
+}
+
+/* Code Content */
+
+.engine-content {
+  min-height: 125px;
+
+  margin-top: 18px;
+  padding: 12px;
+
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+
+  font-family: Consolas, monospace;
+}
+
+.engine-code-line {
+  margin-bottom: 9px;
+
+  color: var(--engine-color);
+  font-size: 10px;
+  line-height: 1.5;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  opacity: 0;
+
+  animation: engineCodeReveal 0.6s ease forwards;
+}
+
+@keyframes engineCodeReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 0.85;
+    transform: translateX(0);
+  }
+}
+
+/* Blinking Cursor */
+
+.engine-cursor {
+  color: var(--engine-color);
+  animation: engineCursorBlink 1s infinite;
+}
+
+@keyframes engineCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Engine Footer */
+
+.engine-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Prevent Overlapping On Smaller Screens */
+
+@media (max-width: 1920px) {
+  .skill-engine {
+    width: clamp(110px, calc((100vw - 1440px) / 2 - 40px), 220px);
+
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1760px) {
+  .skill-side-panels {
+    display: none;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-engine,
+  .engine-status-dot,
+  .engine-chart-bar,
+  .engine-code-symbol,
+  .engine-code-line,
+  .engine-cursor {
+    animation: none;
+  }
+
+  .engine-code-line {
+    opacity: 1;
+  }
+}

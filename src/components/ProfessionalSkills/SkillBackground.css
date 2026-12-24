@@ -1,0 +1,311 @@
+/* =================================
+   DYNAMIC PROFESSIONAL SKILL BACKGROUND
+================================= */
+
+.dynamic-skill-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  pointer-events: none;
+  overflow: hidden;
+
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.dynamic-skill-background.active {
+  opacity: 1;
+}
+
+/* Brand Color Glow */
+
+.dynamic-skill-glow {
+  position: absolute;
+  inset: 0;
+
+  background-color: var(--background-color);
+
+  mask-image: radial-gradient(ellipse at 50% 35%, black 0%, transparent 75%);
+
+  transition: background-color 0.7s ease;
+
+  filter: blur(80px);
+  opacity: 0.16;
+
+  animation: skillGlowPulse 6s ease-in-out infinite alternate;
+}
+
+/* Background Scene */
+
+.skill-background-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  animation: skillSceneReveal 0.7s ease-out both;
+}
+
+/* Animated Grid */
+
+.skill-background-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(var(--background-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--background-color) 1px, transparent 1px);
+
+  background-size: 70px 70px;
+  opacity: 0.045;
+
+  animation: skillGridMove 18s linear infinite;
+}
+
+.skill-background-grid.spreadsheet-grid {
+  background-size: 100px 35px;
+  opacity: 0.09;
+}
+
+/* Floating Code and Formulas */
+
+.skill-background-text {
+  position: absolute;
+
+  font-family: Consolas, monospace;
+  font-size: clamp(11px, 1.2vw, 17px);
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  opacity: 0.25;
+
+  text-shadow: 0 0 12px currentColor;
+
+  animation-name: skillTextFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Animated Data Charts */
+
+.skill-background-chart {
+  position: absolute;
+
+  bottom: 8%;
+  left: 10%;
+
+  width: 80%;
+  height: 55%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 3%;
+
+  opacity: 0.12;
+}
+
+.skill-background-bar {
+  flex: 1;
+
+  background: linear-gradient(to top, transparent, var(--background-color));
+
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom;
+
+  animation: skillBarMove 4s ease-in-out infinite alternate;
+}
+
+/* Database and Network Visualization */
+
+.skill-background-network {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  color: var(--background-color);
+  opacity: 0.1;
+
+  animation: skillNetworkPulse 5s ease-in-out infinite alternate;
+}
+
+/* React Atom */
+
+.react-background-atom {
+  position: absolute;
+
+  left: 50%;
+  top: 45%;
+
+  width: min(65vw, 650px);
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  opacity: 0.13;
+
+  animation: reactAtomRotate 35s linear infinite;
+}
+
+.react-orbit {
+  position: absolute;
+
+  top: 35%;
+  left: 0;
+
+  width: 100%;
+  height: 30%;
+
+  border: 2px solid #61dafb;
+  border-radius: 50%;
+
+  box-shadow: 0 0 20px #61dafb44;
+}
+
+.orbit-one {
+  transform: rotate(0deg);
+}
+
+.orbit-two {
+  transform: rotate(60deg);
+}
+
+.orbit-three {
+  transform: rotate(120deg);
+}
+
+.react-atom-core {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 8%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+  background: #61dafb;
+
+  transform: translate(-50%, -50%);
+}
+
+/* Animation Keyframes */
+
+@keyframes skillGlowPulse {
+  from {
+    transform: scale(1);
+    opacity: 0.12;
+  }
+
+  to {
+    transform: scale(1.15);
+    opacity: 0.22;
+  }
+}
+
+@keyframes skillSceneReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes skillGridMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 140px 140px;
+  }
+}
+
+@keyframes skillTextFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.12;
+  }
+
+  50% {
+    transform: translateY(-25px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes skillBarMove {
+  from {
+    transform: scaleY(0.55);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes skillNetworkPulse {
+  from {
+    opacity: 0.05;
+  }
+
+  to {
+    opacity: 0.16;
+  }
+}
+
+@keyframes reactAtomRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .dynamic-skill-glow {
+    filter: blur(50px);
+  }
+
+  .skill-background-text {
+    font-size: 10px;
+  }
+
+  .skill-background-text:nth-of-type(even) {
+    display: none;
+  }
+
+  .skill-background-chart {
+    height: 35%;
+  }
+
+  .skill-background-network {
+    opacity: 0.07;
+  }
+
+  .react-background-atom {
+    width: 90vw;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .dynamic-skill-background,
+  .dynamic-skill-background * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

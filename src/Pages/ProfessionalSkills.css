@@ -1,0 +1,872 @@
+.skills-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #ffffff;
+}
+
+/* Header */
+
+.skills-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 6%;
+}
+
+.skills-back {
+  padding: 10px 22px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid rgba(0, 255, 160, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 255, 160, 0.04);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.skills-back:hover {
+  color: #00ffa0;
+  border-color: #00ffa0;
+  box-shadow: 0 0 20px rgba(0, 255, 160, 0.2);
+}
+
+/* Main Content */
+
+.skills-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 45px 0 80px;
+}
+
+/* Professional Skills Heading */
+
+.skills-intro {
+  text-align: center;
+}
+
+.skills-intro h1 {
+  font-size: clamp(28px, 4.5vw, 64px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin: 0;
+
+  background: linear-gradient(90deg, #00ffa0, #ffffff, #0080ff);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.skills-subtitle {
+  margin-top: 16px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.skills-description {
+  margin-top: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Future 3D Universe */
+
+.skills-universe {
+  position: relative;
+  min-height: 500px;
+  margin-top: 50px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .skills-header {
+    padding: 20px 5%;
+  }
+
+  .skills-content {
+    padding-top: 35px;
+  }
+
+  .skills-intro h1 {
+    letter-spacing: 2px;
+  }
+
+  .skills-subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .skills-back {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-back {
+    transition: none;
+  }
+}
+
+/* =================================
+   PROFESSIONAL SKILLS - 3D ORB
+================================= */
+
+.skill-orb {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+
+  position: relative;
+  width: 150px;
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+
+  transform: perspective(800px) rotateX(var(--rotate-x))
+    rotateY(var(--rotate-y));
+
+  transition: transform 0.2s ease;
+}
+
+/* Neon Background Glow */
+
+.skill-orb-glow {
+  position: absolute;
+  top: 15px;
+  width: 110px;
+  height: 110px;
+
+  background: var(--skill-color);
+  border-radius: 50%;
+
+  filter: blur(45px);
+  opacity: 0.12;
+
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Floating Technology Logo */
+
+.skill-orb-logo {
+  position: relative;
+  width: 76px;
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(10, 20, 30, 0.85);
+
+  border: 1px solid var(--skill-color);
+  border-radius: 18px;
+
+  box-shadow: 0 0 18px color-mix(in srgb, var(--skill-color) 25%, transparent);
+
+  backdrop-filter: blur(12px);
+
+  animation: skillLogoFloat 4s ease-in-out infinite;
+
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.skill-orb-logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 8px var(--skill-color));
+}
+
+.skill-orb-logo span {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--skill-color);
+}
+
+/* 3D Neon Platform */
+
+.skill-orb-platform {
+  position: relative;
+
+  width: 105px;
+  height: 38px;
+
+  margin-top: 12px;
+
+  border: 1px solid var(--skill-color);
+  border-radius: 50%;
+
+  background: rgba(10, 20, 30, 0.65);
+
+  transform: rotateX(55deg);
+
+  box-shadow:
+    0 7px 0 rgba(10, 20, 30, 0.9),
+    0 0 18px color-mix(in srgb, var(--skill-color) 30%, transparent);
+}
+
+/* Animated Energy Ring */
+
+.skill-orb-ring {
+  position: absolute;
+  inset: 5px;
+
+  border: 1px dashed var(--skill-color);
+  border-radius: 50%;
+
+  animation: skillRingRotate 8s linear infinite;
+}
+
+/* Skill Name */
+
+.skill-orb-name {
+  margin-top: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  text-align: center;
+  letter-spacing: 0.5px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  transition: color 0.3s ease;
+}
+
+/* Hover Effects */
+
+.skill-orb:hover .skill-orb-glow {
+  opacity: 0.3;
+}
+
+.skill-orb:hover .skill-orb-logo {
+  box-shadow: 0 0 25px var(--skill-color);
+}
+
+.skill-orb:hover .skill-orb-name {
+  color: var(--skill-color);
+}
+
+.skill-orb:focus-visible {
+  outline: 2px solid var(--skill-color);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* Floating Animation */
+
+@keyframes skillLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(-8deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotateY(8deg);
+  }
+}
+
+/* Ring Animation */
+
+@keyframes skillRingRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .skill-orb {
+    width: 115px;
+    min-height: 155px;
+  }
+
+  .skill-orb-logo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .skill-orb-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .skill-orb-platform {
+    width: 85px;
+    height: 30px;
+  }
+
+  .skill-orb-name {
+    font-size: 11px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-orb-logo,
+  .skill-orb-ring {
+    animation: none;
+  }
+
+  .skill-orb {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Skills Universe Layout */
+
+.skill-universe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px 40px;
+  width: 100%;
+}
+
+.skill-category {
+  position: relative;
+  padding: 25px 15px;
+}
+
+.skill-category h2 {
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.skill-category-orbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.skill-category.analytics,
+.skill-category.professional {
+  border-top: 1px solid rgba(0, 255, 160, 0.2);
+}
+
+.skill-category.development,
+.skill-category.tools {
+  border-top: 1px solid rgba(0, 128, 255, 0.2);
+}
+
+/* Dark logos visibility */
+
+.skill-orb-logo img[src$="github.svg"],
+.skill-orb-logo img[src$="express.svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+  .skill-universe-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .skill-category {
+    padding: 20px 5px;
+  }
+
+  .skill-category-orbs {
+    gap: 8px;
+  }
+}
+
+/* PROFESSIONAL SKILLS - 3D ORB */
+
+.skill-orb {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+
+  position: relative;
+  width: 150px;
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+
+  transform: perspective(800px) rotateX(var(--rotate-x))
+    rotateY(var(--rotate-y));
+
+  transition: transform 0.2s ease;
+}
+
+/* Neon Glow */
+
+.skill-orb-glow {
+  position: absolute;
+  top: 15px;
+  width: 110px;
+  height: 110px;
+
+  background: var(--skill-color);
+  border-radius: 50%;
+
+  filter: blur(45px);
+  opacity: 0.12;
+
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Floating Logo */
+
+.skill-orb-logo {
+  position: relative;
+  width: 76px;
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(10, 20, 30, 0.85);
+
+  border: 1px solid var(--skill-color);
+  border-radius: 18px;
+
+  box-shadow: 0 0 18px color-mix(in srgb, var(--skill-color) 25%, transparent);
+
+  backdrop-filter: blur(12px);
+
+  animation: skillLogoFloat 4s ease-in-out infinite;
+
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.skill-orb-logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 8px var(--skill-color));
+}
+
+.skill-orb-logo span {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--skill-color);
+}
+
+/* 3D Neon Platform */
+
+.skill-orb-platform {
+  position: relative;
+  width: 105px;
+  height: 38px;
+  margin-top: 12px;
+
+  border: 1px solid var(--skill-color);
+  border-radius: 50%;
+
+  background: rgba(10, 20, 30, 0.65);
+
+  transform: rotateX(55deg);
+
+  box-shadow:
+    0 7px 0 rgba(10, 20, 30, 0.9),
+    0 0 18px color-mix(in srgb, var(--skill-color) 30%, transparent);
+}
+
+/* Energy Ring */
+
+.skill-orb-ring {
+  position: absolute;
+  inset: 5px;
+
+  border: 1px dashed var(--skill-color);
+  border-radius: 50%;
+
+  animation: skillRingRotate 8s linear infinite;
+}
+
+/* Skill Name */
+
+.skill-orb-name {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  text-align: center;
+  letter-spacing: 0.5px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  transition: color 0.3s ease;
+}
+
+/* Hover Effects */
+
+.skill-orb:hover .skill-orb-glow {
+  opacity: 0.3;
+}
+
+.skill-orb:hover .skill-orb-logo {
+  box-shadow: 0 0 25px var(--skill-color);
+}
+
+.skill-orb:hover .skill-orb-name {
+  color: var(--skill-color);
+}
+
+.skill-orb:focus-visible {
+  outline: 2px solid var(--skill-color);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* Floating Animation */
+
+@keyframes skillLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(-8deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotateY(8deg);
+  }
+}
+
+/* Ring Animation */
+
+@keyframes skillRingRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .skill-orb {
+    width: 115px;
+    min-height: 155px;
+  }
+
+  .skill-orb-logo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .skill-orb-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .skill-orb-platform {
+    width: 85px;
+    height: 30px;
+  }
+
+  .skill-orb-name {
+    font-size: 11px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-orb-logo,
+  .skill-orb-ring {
+    animation: none;
+  }
+
+  .skill-orb {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* SKILLS UNIVERSE CATEGORY LAYOUT */
+
+.skill-universe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px 40px;
+  width: 100%;
+}
+
+.skill-category {
+  position: relative;
+  padding: 25px 15px;
+}
+
+.skill-category h2 {
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.skill-category-orbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Green Theme */
+
+.skill-category.analytics,
+.skill-category.professional {
+  border-top: 1px solid rgba(0, 255, 160, 0.2);
+}
+
+/* Blue Theme */
+
+.skill-category.development,
+.skill-category.tools {
+  border-top: 1px solid rgba(0, 128, 255, 0.2);
+}
+
+/* Dark Logos Visibility */
+
+.skill-orb-logo img[src$="github.svg"],
+.skill-orb-logo img[src$="express.svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 900px) {
+  .skill-universe-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .skill-category {
+    padding: 20px 5px;
+  }
+
+  .skill-category-orbs {
+    gap: 8px;
+  }
+}
+/* Excel and Power BI Logo Colors */
+
+.skill-orb-logo img[src$="excel.svg"] {
+  filter: invert(35%) sepia(85%) saturate(800%) hue-rotate(105deg)
+    brightness(95%);
+}
+
+.skill-orb-logo img[src$="powerbi.svg"] {
+  filter: invert(85%) sepia(95%) saturate(1500%) hue-rotate(350deg)
+    brightness(105%);
+}
+
+/* =================================
+   CINEMATIC SKILL TRANSITION
+================================= */
+
+.skill-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--transition-color) 12%, #020609),
+    #020609 70%
+  );
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Neon Tunnel */
+
+.skill-transition-tunnel {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 800px;
+  pointer-events: none;
+}
+
+/* Tunnel Energy Rings */
+
+.skill-tunnel-ring {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border: 2px solid var(--transition-color);
+  border-radius: 20%;
+
+  box-shadow:
+    0 0 20px var(--transition-color),
+    inset 0 0 15px var(--transition-color);
+
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Cinematic Skill Title */
+
+.skill-transition-title {
+  position: relative;
+  z-index: 2;
+
+  max-width: 90vw;
+  margin: 0;
+
+  font-size: clamp(24px, 5vw, 72px);
+  font-weight: 800;
+  letter-spacing: 5px;
+
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+
+  color: #ffffff;
+
+  text-shadow:
+    0 0 20px var(--transition-color),
+    0 0 40px var(--transition-color);
+
+  will-change: transform, opacity;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .skill-tunnel-ring {
+    width: 110px;
+    height: 110px;
+  }
+
+  .skill-transition-title {
+    font-size: clamp(20px, 6vw, 38px);
+    letter-spacing: 2px;
+  }
+}
+
+/* =================================
+   APPLE-STYLE SKILL MAGNIFICATION
+================================= */
+
+.skill-orb-wrapper {
+  position: relative;
+
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  transform-origin: center bottom;
+}
+
+@media (hover: hover) {
+  .skill-orb-wrapper:hover {
+    transform: translateY(-6px) scale(1.08);
+    z-index: 3;
+  }
+}
+
+/* Selected Skill */
+
+.skill-orb-wrapper.selected {
+  transform: translateY(-8px) scale(1.12);
+  z-index: 4;
+}
+
+.skill-orb-wrapper.selected .skill-orb-logo {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-color) 35%, transparent);
+}
+
+.skill-orb-wrapper.selected .skill-orb-platform {
+  background: color-mix(in srgb, var(--brand-color) 15%, transparent);
+
+  border-color: var(--brand-color);
+
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-color) 35%, transparent);
+}
+
+.skill-orb-wrapper.selected .skill-orb-name {
+  color: var(--brand-color);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .skill-orb-wrapper.selected {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-orb-wrapper {
+    transition: none;
+  }
+
+  .skill-orb-wrapper:hover,
+  .skill-orb-wrapper.selected {
+    transform: none;
+  }
+}

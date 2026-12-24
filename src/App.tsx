@@ -13,6 +13,7 @@ import MatrixRain from "./components/background/MatrixRain";
 
 import DataAnalyst from "./Pages/DataAnalyst";
 import SoftwareEngineer from "./Pages/SoftwareEngineer";
+import ProfessionalSkills from "./Pages/ProfessionalSkills";
 
 // Home Page
 
@@ -43,6 +44,7 @@ function App() {
 
       <Route path="/data-analyst" element={<DataAnalyst />} />
 
+      <Route path="/professional-skills" element={<ProfessionalSkills />} />
       <Route path="/software-engineer" element={<SoftwareEngineer />} />
     </Routes>
   );

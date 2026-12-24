@@ -1,15 +1,15 @@
 import { useState } from "react";
 import "./Navbar.css";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className={`navbar ${menuOpen ? "menu-open" : ""}`}>
-
-      <a href="#home" className="logo">
+      <Link to="/" className="logo">
         VK<span>.</span>
-      </a>
+      </Link>
 
       <button
         className="menu-toggle"
@@ -28,6 +28,12 @@ function Navbar() {
         <a href="#about" onClick={() => setMenuOpen(false)}>
           About
         </a>
+
+        <span className="doom-divider" />
+
+        <Link to="/professional-skills" onClick={() => setMenuOpen(false)}>
+          Skills
+        </Link>
 
         <span className="doom-divider" />
 
@@ -51,7 +57,6 @@ function Navbar() {
 
         <div className="doom-energy" />
       </nav>
-
     </header>
   );
 }
