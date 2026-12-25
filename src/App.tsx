@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-
+import Projects from "./Pages/Projects";
 import "./App.css";
 
 import BackgroundGrid from "./components/background/BackgroundGrid";
@@ -45,9 +45,9 @@ function App() {
       <Route path="/data-analyst" element={<DataAnalyst />} />
 
       <Route path="/professional-skills" element={<ProfessionalSkills />} />
+      <Route path="/projects" element={<Projects />} />
       <Route path="/software-engineer" element={<SoftwareEngineer />} />
     </Routes>
   );
 }
-
 export default App;

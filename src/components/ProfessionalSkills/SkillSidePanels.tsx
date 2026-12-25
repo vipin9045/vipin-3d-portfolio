@@ -1,5 +1,5 @@
+import { skillColors } from "./skillColors";
 import type { CSSProperties } from "react";
-import { skillColors } from "./SkillBackground";
 import "./SkillSidePanels.css";
 
 type SkillSidePanelsProps = {

@@ -720,3 +720,25 @@
   color: #ffffff;
   text-shadow: 0 2px 5px #000000;
 }
+/* Desktop Navbar Spacing Fix */
+
+@media (min-width: 769px) {
+  .navbar .nav-links {
+    width: auto;
+    min-width: 520px;
+    gap: 12px;
+    padding: 0 25px;
+  }
+
+  .navbar .doom-divider {
+    display: block;
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .navbar .nav-links a {
+    flex-shrink: 0;
+  }
+}

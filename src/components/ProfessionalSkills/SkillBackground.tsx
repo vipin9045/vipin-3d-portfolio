@@ -1,31 +1,6 @@
-
 import type { CSSProperties } from "react";
+import { skillColors } from "./skillColors";
 import "./SkillBackground.css";
-
-export const skillColors: Record<string, string> = {
-  "Microsoft Excel": "#21a366",
-  "SQL": "#0078d4",
-  "Power BI": "#f2c811",
-  "Python": "#3776ab",
-  "Pandas": "#7467ef",
-  "HTML": "#e34f26",
-  "CSS": "#1572b6",
-  "JavaScript": "#f7df1e",
-  "React.js": "#61dafb",
-  "Node.js": "#83cd29",
-  "Express.js": "#ffffff",
-  "MongoDB": "#47a248",
-  "MySQL": "#00758f",
-  "Analytical Thinking": "#00ffa0",
-  "Problem Solving": "#00ffa0",
-  "Team Management": "#00ffa0",
-  "Root Cause Analysis": "#00ffa0",
-  "Git": "#f05032",
-  "GitHub": "#d1d5db",
-  "VS Code": "#007acc",
-  "Postman": "#ff6c37",
-};
-
 const skillContent: Record<string, string[]> = {
   "Microsoft Excel": [
     "=SUM(B2:B10)",
@@ -42,7 +17,7 @@ const skillContent: Record<string, string[]> = {
     "=COUNT(A2:A100)",
   ],
 
-  "SQL": [
+  SQL: [
     "SELECT * FROM orders;",
     "GROUP BY hub_name",
     "ORDER BY revenue DESC",
@@ -64,7 +39,7 @@ const skillContent: Record<string, string[]> = {
     "Business Intelligence",
   ],
 
-  "Python": [
+  Python: [
     "import pandas as pd",
     "import numpy as np",
     "df = pd.read_csv('sales.csv')",
@@ -77,7 +52,7 @@ const skillContent: Record<string, string[]> = {
     "df.to_excel('report.xlsx')",
   ],
 
-  "Pandas": [
+  Pandas: [
     "pd.DataFrame(data)",
     "df.head()",
     "df.info()",
@@ -88,7 +63,7 @@ const skillContent: Record<string, string[]> = {
     "df.drop_duplicates()",
   ],
 
-  "HTML": [
+  HTML: [
     "<html>",
     "<header>",
     "<main>",
@@ -101,7 +76,7 @@ const skillContent: Record<string, string[]> = {
     "</html>",
   ],
 
-  "CSS": [
+  CSS: [
     "display: flex;",
     "display: grid;",
     "border-radius: 20px;",
@@ -112,7 +87,7 @@ const skillContent: Record<string, string[]> = {
     "@media (max-width: 768px)",
   ],
 
-  "JavaScript": [
+  JavaScript: [
     "const data = [];",
     "async function fetchData()",
     "await response.json()",
@@ -156,7 +131,7 @@ const skillContent: Record<string, string[]> = {
     "app.listen(3000)",
   ],
 
-  "MongoDB": [
+  MongoDB: [
     "db.orders.find()",
     "db.users.insertOne()",
     "db.orders.aggregate()",
@@ -167,7 +142,7 @@ const skillContent: Record<string, string[]> = {
     "Document Database",
   ],
 
-  "MySQL": [
+  MySQL: [
     "CREATE TABLE orders",
     "SELECT * FROM users;",
     "PRIMARY KEY",
@@ -222,7 +197,7 @@ const skillContent: Record<string, string[]> = {
     "Monitor Improvement",
   ],
 
-  "Git": [
+  Git: [
     "git status",
     "git add",
     "git commit",
@@ -233,7 +208,7 @@ const skillContent: Record<string, string[]> = {
     "git push",
   ],
 
-  "GitHub": [
+  GitHub: [
     "Repository",
     "Pull Request",
     "Commit History",
@@ -255,7 +230,7 @@ const skillContent: Record<string, string[]> = {
     "npm run dev",
   ],
 
-  "Postman": [
+  Postman: [
     "GET /api/orders",
     "POST /api/users",
     "PUT /api/profile",
@@ -267,11 +242,7 @@ const skillContent: Record<string, string[]> = {
   ],
 };
 
-const chartSkills = [
-  "Power BI",
-  "Pandas",
-  "Analytical Thinking",
-];
+const chartSkills = ["Power BI", "Pandas", "Analytical Thinking"];
 
 const networkSkills = [
   "Git",
@@ -291,42 +262,30 @@ type SkillBackgroundProps = {
   selectedSkill: string | null;
 };
 
-function SkillBackground({
-  selectedSkill,
-}: SkillBackgroundProps) {
-
+function SkillBackground({ selectedSkill }: SkillBackgroundProps) {
   const color = selectedSkill
     ? skillColors[selectedSkill] || "#00ffa0"
     : "#00ffa0";
 
-  const content = selectedSkill
-    ? skillContent[selectedSkill] || []
-    : [];
+  const content = selectedSkill ? skillContent[selectedSkill] || [] : [];
 
   return (
     <div
-      className={`dynamic-skill-background ${
-        selectedSkill ? "active" : ""
-      }`}
-      style={{
-        "--background-color": color,
-      } as CSSProperties}
+      className={`dynamic-skill-background ${selectedSkill ? "active" : ""}`}
+      style={
+        {
+          "--background-color": color,
+        } as CSSProperties
+      }
       aria-hidden="true"
     >
-
       <div className="dynamic-skill-glow" />
 
       {selectedSkill && (
-        <div
-          key={selectedSkill}
-          className="skill-background-scene"
-        >
-
+        <div key={selectedSkill} className="skill-background-scene">
           <div
             className={`skill-background-grid ${
-              selectedSkill === "Microsoft Excel"
-                ? "spreadsheet-grid"
-                : ""
+              selectedSkill === "Microsoft Excel" ? "spreadsheet-grid" : ""
             }`}
           />
 
@@ -338,10 +297,9 @@ function SkillBackground({
                 left: `${4 + (index % 3) * 33}%`,
                 top: `${8 + Math.floor(index / 3) * 24}%`,
                 animationDelay: `${index * -1.3}s`,
-                animationDuration: `${8 + index % 4}s`,
+                animationDuration: `${8 + (index % 4)}s`,
                 color:
-                  selectedSkill === "Python" &&
-                  index % 2 === 1
+                  selectedSkill === "Python" && index % 2 === 1
                     ? "#ffd343"
                     : color,
               }}
@@ -352,17 +310,16 @@ function SkillBackground({
 
           {chartSkills.includes(selectedSkill) && (
             <div className="skill-background-chart">
-              {[35, 65, 48, 85, 58, 95, 72, 90]
-                .map((height, index) => (
-                  <div
-                    key={index}
-                    className="skill-background-bar"
-                    style={{
-                      height: `${height}%`,
-                      animationDelay: `${index * 0.2}s`,
-                    }}
-                  />
-                ))}
+              {[35, 65, 48, 85, 58, 95, 72, 90].map((height, index) => (
+                <div
+                  key={index}
+                  className="skill-background-bar"
+                  style={{
+                    height: `${height}%`,
+                    animationDelay: `${index * 0.2}s`,
+                  }}
+                />
+              ))}
             </div>
           )}
 
@@ -389,21 +346,11 @@ function SkillBackground({
                     stroke="currentColor"
                     strokeWidth="2"
                   />
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r="14"
-                    fill="currentColor"
-                  />
+                  <circle cx={x} cy={y} r="14" fill="currentColor" />
                 </g>
               ))}
 
-              <circle
-                cx="500"
-                cy="300"
-                r="28"
-                fill="currentColor"
-              />
+              <circle cx="500" cy="300" r="28" fill="currentColor" />
             </svg>
           )}
 
@@ -415,10 +362,8 @@ function SkillBackground({
               <div className="react-atom-core" />
             </div>
           )}
-
         </div>
       )}
-
     </div>
   );
 }

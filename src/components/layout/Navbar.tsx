@@ -34,6 +34,11 @@ function Navbar() {
         <Link to="/professional-skills" onClick={() => setMenuOpen(false)}>
           Skills
         </Link>
+        <span className="doom-divider" />
+
+        <Link to="/projects" onClick={() => setMenuOpen(false)}>
+          Projects
+        </Link>
 
         <span className="doom-divider" />
 
