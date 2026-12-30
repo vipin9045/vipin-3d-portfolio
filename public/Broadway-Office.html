@@ -244,11 +244,103 @@ pre{
   }
 }
 </style>
+<style>
+.photo{
+  background-size:contain !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  animation:none !important;
+  transform:none !important;
+}
+.office{
+  background:#030b14;
+}
+</style>
+<style id="office-split">
+.office{
+ background:radial-gradient(ellipse at left,#083252,#020b15 65%) !important;
+}
+.photo{
+ inset:0 0 0 35% !important;
+ background-size:contain !important;
+ background-position:center !important;
+}
+.overlay{
+ display:none;
+}
+.intro{
+ left:4% !important;
+ width:28% !important;
+ top:40% !important;
+}
+.intro h1{
+ font-size:clamp(32px,4vw,72px);
+}
+#officeMenu{
+ left:4% !important;
+ right:auto !important;
+ width:28%;
+ bottom:8% !important;
+ justify-content:flex-start !important;
+}
+#officeMenu p{
+ text-align:left !important;
+}
+#officeMenu button{
+ width:46%;
+ padding:14px 5px !important;
+}
+@media(max-width:850px){
+ body{overflow:auto}
+ .office{
+  height:auto;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  overflow:visible;
+ }
+ .photo{
+  position:relative !important;
+  inset:auto !important;
+  width:100%;
+  aspect-ratio:4/3;
+ }
+ .intro{
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  padding:24px;
+ }
+ #officeMenu{
+  position:relative !important;
+  inset:auto !important;
+  width:100%;
+  padding:20px;
+  box-sizing:border-box;
+ }
+}
+</style>
 </head>
 
 <body>
 
-<div class="office">
+<div class="office"><style id="office-background">
+#officeBackground{
+ position:absolute;
+ inset:0 65% 0 0;
+ background:linear-gradient(
+ rgba(0,20,40,.55),
+ rgba(0,20,40,.75)
+ ),url('/images/broadway/office-final.png') left center/cover;
+ filter:blur(3px);
+ pointer-events:none;
+}
+@media(max-width:850px){
+ #officeBackground{inset:0}
+}
+</style>
+<div id="officeBackground"></div>
 
   <div class="photo" id="photo"></div>
   <div class="overlay"></div>
@@ -342,11 +434,11 @@ print(verified["Amount"].sum())
 # Verified revenue: $400`;
 
   let i=0;
-  const typing=setInterval(()=>{
+  window.officeTyping=setInterval(()=>{
     document.getElementById("code").textContent=
       code.slice(0,++i);
 
-    if(i>=code.length) clearInterval(typing);
+    if(i>=code.length) clearInterval(window.officeTyping);
   },22);
 }
 
@@ -396,20 +488,456 @@ function dashboard(){
   `;
 }
 
-setTimeout(excel,7000);
-setTimeout(python,14000);
-setTimeout(dashboard,22000);
+function openWork(type){
+  clearInterval(window.officeTyping);
 
-setTimeout(()=>{
-  window.parent.postMessage(
-    "broadway-office-complete",
-    window.location.origin
-  );
-},30000);
+  document.getElementById("intro").style.opacity="0";
+  document.getElementById("photo").style.filter="brightness(.35) blur(4px)";
+  document.getElementById("officeMenu").style.display="none";
+
+  monitor.classList.add("show");
+  monitor.scrollTop=0;
+  toolbar.style.background="#107c41";
+  toolbar.style.color="white";
+
+  if(type==="excel") excel();
+  if(type==="python") python();
+  if(type==="dashboard") dashboard();
+
+  if(type==="wordpress"){
+    toolbar.style.background="#0073aa";
+    toolbar.textContent="WordPress | Booking Verification";
+    screen.innerHTML=`
+      <h2>Booking Verification</h2>
+      <p style="margin:20px 0">I reviewed booking records and reported discrepancies to developers.</p>
+      <table>
+        <tr><th>Booking</th><th>Status</th></tr>
+        <tr><td>PT101</td><td>Verified</td></tr>
+        <tr class="error"><td>PT103</td><td>Missing payment</td></tr>
+        <tr><td>PT104</td><td>Verified</td></tr>
+      </table>
+      <div class="sample">Sample WordPress workflow</div>
+    `;
+  }
+}
+
+function backOffice(){
+  clearInterval(window.officeTyping);
+  monitor.classList.remove("show");
+  document.getElementById("intro").style.opacity="1";
+  document.getElementById("photo").style.filter="none";
+  document.getElementById("officeMenu").style.display="flex";
+}
+
+const back=document.createElement("button");
+back.textContent="← Back to desk";
+back.className="deskBack";
+back.onclick=backOffice;
+monitor.prepend(back);
 </script>
 
+<style>
+.monitor{
+ z-index:10;
+ pointer-events:none;
+ transition:all .6s ease;
+}
+.monitor.show{
+ pointer-events:auto;
+}
+#officeMenu{
+ position:absolute;
+ bottom:6%;
+ left:5%;
+ right:5%;
+ z-index:5;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+#officeMenu button,.deskBack{
+ background:#031d32eb;
+ color:white;
+ border:1px solid #39c9ff;
+ border-radius:12px;
+ padding:15px 22px;
+ font-weight:600;
+ cursor:pointer;
+ transition:.3s;
+}
+#officeMenu button:hover,.deskBack:hover{
+ background:#0078b8;
+ transform:translateY(-4px);
+ box-shadow:0 0 20px #00bfff66;
+}
+.deskBack{
+ margin:12px;
+}
+#officeMenu p{
+ width:100%;
+ text-align:center;
+ color:#80deff;
+ font-size:15px;
+ font-weight:bold;
+ text-shadow:0 2px 5px black;
+}
+@media(max-width:650px){
+ #officeMenu button{
+  padding:12px;
+  font-size:12px;
+ }
+ .intro{top:35%}
+ .screen{padding:12px}
+ .metrics{grid-template-columns:1fr}
+ .office{overflow:auto}
+}
+</style>
+
+<div id="officeMenu">
+ <p>Select a tool to explore my work ↓</p>
+ <button onclick="openWork('excel')">Excel →</button>
+ <button onclick="openWork('python')">Python →</button>
+ <button onclick="openWork('wordpress')">WordPress →</button>
+ <button onclick="openWork('dashboard')">Power BI →</button>
+</div>
+
+<style id="broadway-premium">
+#officeBackground{
+ width:38%;
+ mask-image:linear-gradient(to right,black 85%,transparent);
+}
+
+.intro h1{
+ font-size:clamp(32px,3.5vw,65px);
+ letter-spacing:-1.5px;
+ margin:14px 0;
+}
+
+.intro .role{
+ font-size:clamp(16px,1.35vw,24px);
+ margin-bottom:12px;
+}
+
+.intro p{
+ font-size:clamp(14px,1.05vw,19px);
+ line-height:1.65;
+}
+
+.office-meta{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:14px 0;
+ align-items:center;
+}
+
+.office-meta span{
+ font-size:13px;
+ padding:8px 13px;
+ border-radius:20px;
+ font-weight:600;
+}
+
+.office-location{
+ background:#073a58cc;
+ color:#83ddff;
+ border:1px solid #2586b8;
+}
+
+.office-project{
+ background:#400616cc;
+ color:#ff6484;
+ border:1px solid #d52b50;
+}
+
+#officeMenu button{
+ transition:all .3s ease;
+ background:#061726ed;
+ border:1px solid var(--tool);
+ color:white;
+ border-radius:12px;
+ font-size:15px;
+}
+
+#officeMenu button:nth-of-type(1){
+ --tool:#24c981;
+}
+#officeMenu button:nth-of-type(2){
+ --tool:#579eff;
+}
+#officeMenu button:nth-of-type(3){
+ --tool:#18b9dc;
+}
+#officeMenu button:nth-of-type(4){
+ --tool:#f5c518;
+}
+
+#officeMenu button:hover,
+#officeMenu button:focus-visible{
+ color:var(--tool);
+ transform:translateY(-4px);
+ box-shadow:0 0 18px color-mix(in srgb,var(--tool) 35%,transparent);
+}
+
+.photo{
+ border-left:1px solid #28baff55;
+}
+
+.deskBack{
+ background:#07324c;
+ border:1px solid #32caff;
+ border-radius:10px;
+ color:white;
+ font-weight:600;
+}
+
+.monitor{
+ border-color:#123752;
+ box-shadow:0 20px 80px #000b;
+}
+
+@media(min-width:851px) and (max-height:750px){
+ .intro{top:34% !important}
+ .intro h1{font-size:38px}
+ .intro p{font-size:14px}
+ #officeMenu{bottom:3% !important}
+}
+
+@media(max-width:850px){
+ #officeBackground{
+  width:100%;
+  mask-image:none;
+ }
+ .intro{
+  max-width:100%;
+ }
+ .photo{
+  border:0;
+ }
+ #officeMenu button{
+  font-size:13px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ #officeMenu button,.monitor{
+  transition:none;
+ }
+}
+</style>
+
+<script>
+const officeRole=document.querySelector(".intro .role");
+
+if(officeRole && !document.querySelector(".office-meta")){
+ officeRole.insertAdjacentHTML("afterend",`
+ <div class="office-meta">
+   <span class="office-location">Sector 68, Noida</span>
+   <span class="office-project">Premier Tickets</span>
+ </div>
+ `);
+}
+
+const officeLabels=[
+ "Excel | Review",
+ "Python | Clean",
+ "WordPress | Verify",
+ "Power BI | Analyze"
+];
+
+document.querySelectorAll("#officeMenu button").forEach((btn,i)=>{
+ if(officeLabels[i]) btn.textContent=officeLabels[i]+" →";
+});
+</script>
+<style id="corporate-office-theme">
+.office{
+ background:radial-gradient(ellipse at 18% 45%,
+ #103b59,#061b30 45%,#020b14 85%) !important;
+ isolation:isolate;
+}
+
+.office::before{
+ content:"";
+ display:block !important;
+ position:absolute;
+ inset:0 !important;
+ background:
+ linear-gradient(#42bfff12 1px,transparent 1px),
+ linear-gradient(90deg,#42bfff12 1px,transparent 1px) !important;
+ background-size:45px 45px !important;
+ mask-image:linear-gradient(90deg,black,transparent 55%);
+ filter:none !important;
+ opacity:1 !important;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.office::after{
+ content:"";
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:48%;
+ height:65%;
+ background:
+ repeating-linear-gradient(90deg,
+ transparent 0 13px,#53c8ff55 13px 15px),
+ repeating-linear-gradient(0deg,
+ transparent 0 20px,#53c8ff55 20px 22px),
+ #1075a5;
+ clip-path:polygon(
+ 0 100%,0 45%,10% 45%,10% 25%,
+ 21% 25%,21% 58%,29% 58%,
+ 29% 10%,42% 10%,42% 42%,
+ 52% 42%,52% 30%,64% 30%,
+ 64% 60%,76% 60%,76% 40%,
+ 88% 40%,88% 70%,100% 70%,100% 100%);
+ opacity:.12;
+ mask-image:linear-gradient(90deg,black 50%,transparent);
+ pointer-events:none;
+ z-index:-1;
+}
+
+.intro{
+ text-shadow:0 3px 16px #0009;
+}
+
+.label{
+ text-shadow:0 0 18px #00bfff88;
+}
+
+@media(max-width:850px){
+ .office::after{
+  width:100%;
+  height:45%;
+ }
+}
+</style>
+<style id="office-final-fix">
+#officeBackground{
+ display:none !important;
+}
+
+.office{
+ background:radial-gradient(
+ ellipse at 15% 40%,
+ #103c58,#061b30 45%,#020b14 85%
+ ) !important;
+}
+
+.office::before{
+ display:block !important;
+ z-index:0 !important;
+ pointer-events:none;
+}
+
+.office::after{
+ z-index:0 !important;
+ opacity:.16 !important;
+ pointer-events:none;
+}
+
+.photo{
+ z-index:1;
+ border:none !important;
+ background-position:left center !important;
+ mask-image:linear-gradient(
+ to right,transparent,black 22%
+ ) !important;
+}
+
+.intro{
+ z-index:3 !important;
+}
+
+@media(max-width:850px){
+ .photo{
+  mask-image:none !important;
+ }
+}
+</style>
+<style id="real-broadway-office">
+.office::before,
+.office::after{
+ display:none !important;
+}
+
+#officeBackground{
+ display:block !important;
+ position:absolute;
+ inset:0 auto 0 0 !important;
+ width:52% !important;
+ background:
+ linear-gradient(90deg,
+ rgba(0,12,28,.72),
+ rgba(0,20,40,.50)),
+ url('/images/broadway/building.png')
+ center center/cover no-repeat !important;
+ filter:blur(1px) !important;
+ mask-image:linear-gradient(
+ to right,black 70%,transparent
+ ) !important;
+ z-index:0;
+}
+
+.photo{
+ border:none !important;
+ mask-image:linear-gradient(
+ to right,transparent,black 20%
+ ) !important;
+}
+
+.intro{
+ text-shadow:0 2px 10px #000;
+}
+
+@media(max-width:850px){
+ #officeBackground{
+  width:100% !important;
+  mask-image:none !important;
+ }
+ .photo{
+  mask-image:none !important;
+ }
+}
+</style>
+<style id="photo-alignment-final">
+@media(min-width:851px){
+ #officeBackground{
+  width:39% !important;
+  background-position:center center !important;
+  mask-image:linear-gradient(
+   to right,black 85%,transparent 100%
+  ) !important;
+ }
+
+ #photo{
+  position:absolute !important;
+  inset:0 0 0 35% !important;
+  width:65% !important;
+  height:100% !important;
+  background-size:cover !important;
+  background-position:right center !important;
+  mask-image:linear-gradient(
+   to right,transparent 0%,black 8%
+  ) !important;
+  border:none !important;
+  transform:none !important;
+ }
+
+ #intro,#officeMenu{
+  width:32% !important;
+ }
+}
+</style>
 </body>
 </html>
+
+
+
+
+
 
 
 

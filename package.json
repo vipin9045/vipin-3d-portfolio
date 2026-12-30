@@ -13,10 +13,13 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
+    "lucide-react": "^0.468.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.8",
+    "read-excel-file": "^9.3.32",
+    "recharts": "^2.15.0",
     "three": "^0.187.0"
   },
   "devDependencies": {

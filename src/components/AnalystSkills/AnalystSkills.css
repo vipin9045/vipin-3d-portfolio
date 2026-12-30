@@ -357,3 +357,60 @@
     transition: none;
   }
 }
+@media(max-width:768px){
+
+ .analyst-page .technical-skills-row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:92%!important;
+  max-width:360px;
+  margin:18px auto!important;
+ }
+
+ .analyst-page .technical-skill-card{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:76px!important;
+  padding:10px!important;
+  gap:7px!important;
+  background:linear-gradient(145deg,#073529,#021b17)!important;
+  border:1px solid #16795e!important;
+  border-radius:12px!important;
+  box-sizing:border-box;
+  touch-action:manipulation;
+ }
+
+ .analyst-page .technical-icon{
+  font-size:29px!important;
+ }
+
+ .analyst-page .technical-name{
+  font-size:13px!important;
+  font-weight:600;
+  color:#fff!important;
+ }
+
+ .analyst-page .technical-skill-card.skill-active{
+  border-color:var(--skill-color)!important;
+  box-shadow:0 0 16px var(--skill-glow)!important;
+  background:#073d31!important;
+ }
+
+ .analyst-page .technical-skill-card:active{
+  transform:scale(.95)!important;
+ }
+
+ .analyst-page .skill-information{
+  width:94%!important;
+  margin:18px auto!important;
+  padding:18px!important;
+  box-sizing:border-box;
+ }
+
+}
+

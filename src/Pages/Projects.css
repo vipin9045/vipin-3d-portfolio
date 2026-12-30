@@ -84,3 +84,78 @@
     font-size: 16px;
   }
 }
+/* Logistics Dashboard Project Card */
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+  justify-content: center;
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.logistics-project-card {
+  display: block;
+  overflow: hidden;
+  background: #091b2d;
+  border: 1px solid #1d5264;
+  border-radius: 18px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.logistics-project-card:hover {
+  transform: translateY(-8px);
+  border-color: #00ffa0;
+  box-shadow: 0 0 30px #00ffa025;
+}
+
+.logistics-project-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-content {
+  padding: 24px;
+}
+
+.project-card-content > span {
+  color: #00ffa0;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.project-card-content h2 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.project-card-content p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.project-technologies span {
+  padding: 6px 12px;
+  background: #102c40;
+  border: 1px solid #24516a;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #7dd3fc;
+}
+
+.project-card-content strong {
+  color: #00ffa0;
+  font-size: 14px;
+}

@@ -25,6 +25,29 @@ function Projects() {
           <h2>Explore. Build. Innovate.</h2>
           <p>Turning knowledge into practical solutions.</p>
         </div>
+        <div className="project-gallery">
+          <a
+            href="/logistics-dashboard.html"
+            className="logistics-project-card"
+          >
+            <img src="/yrl-truck-hero.jpg" alt="YRL Logistics Dashboard" />
+
+            <div className="project-card-content">
+              <span>DATA ANALYTICS PROJECT</span>
+              <h2>Logistics Performance Dashboard</h2>
+              <p>
+                Interactive shipment analysis, hub performance, delivery KPIs
+                and operational insights.
+              </p>
+              <div className="project-technologies">
+                <span>React</span>
+                <span>Three.js</span>
+                <span>Recharts</span>
+              </div>
+              <strong>Explore Dashboard →</strong>
+            </div>
+          </a>
+        </div>
       </main>
     </div>
   );
