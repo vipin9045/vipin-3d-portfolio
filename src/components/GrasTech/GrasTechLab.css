@@ -1,0 +1,151 @@
+.gras-journey {
+  width: 100%;
+  color: white;
+  background: #030806;
+  overflow: hidden;
+}
+
+.gras-intro {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.gras-intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#123b272e 1px, transparent 1px),
+    linear-gradient(90deg, #123b272e 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: -2;
+  mask-image: linear-gradient(transparent, black);
+}
+
+.gras-intro-glow {
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle, #087a3833, transparent 65%);
+  z-index: -1;
+  animation: grasGlow 6s ease-in-out infinite;
+}
+
+.gras-intro-content {
+  text-align: center;
+  padding: 30px;
+  animation: grasReveal 1.8s ease both;
+}
+
+.gras-chapter {
+  display: block;
+  color: #4ade80;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+}
+
+.gras-intro-logo {
+  width: 240px;
+  max-width: 70%;
+  padding: 18px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 0 60px #22c55e30;
+}
+
+.gras-intro-content h1 {
+  font-size: clamp(32px, 6vw, 85px);
+  letter-spacing: -2px;
+  margin: 30px 0 10px;
+}
+
+.gras-intro-content h2 {
+  font-size: clamp(20px, 3vw, 36px);
+  color: #4ade80;
+  font-weight: 400;
+}
+
+.gras-intro-content p {
+  color: #a1a1aa;
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.gras-enter {
+  margin-top: 40px;
+  padding: 16px 32px;
+  border: 1px solid #4ade80;
+  border-radius: 5px;
+  background: transparent;
+  color: #4ade80;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.gras-enter:hover {
+  background: #4ade80;
+  color: #030806;
+  box-shadow: 0 0 35px #22c55e60;
+}
+
+.gras-scene-number {
+  position: absolute;
+  right: 5%;
+  bottom: 3%;
+  font-size: clamp(80px, 15vw, 200px);
+  color: #ffffff08;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.gras-office-scene {
+  min-height: 100svh;
+  padding: 60px 20px;
+  text-align: center;
+  scroll-margin-top: 70px;
+}
+
+.gras-office-scene img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  margin: 30px auto;
+}
+
+@keyframes grasReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes grasGlow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gras-intro-content,
+  .gras-intro-glow {
+    animation: none;
+  }
+}

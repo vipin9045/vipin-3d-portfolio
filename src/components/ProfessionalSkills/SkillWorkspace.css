@@ -1,0 +1,450 @@
+/* INTERACTIVE SKILL WORKSPACE */
+
+.skill-workspace {
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background: #080f18;
+
+  border: 1px solid color-mix(in srgb, var(--detail-color) 30%, transparent);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.3),
+    0 0 20px color-mix(in srgb, var(--detail-color) 8%, transparent);
+}
+
+/* SOFTWARE WINDOW TOOLBAR */
+
+.workspace-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 13px 15px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid #ffffff12;
+
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.workspace-window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.workspace-window-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.workspace-window-dots span:nth-child(1) {
+  background: #ff6058;
+}
+
+.workspace-window-dots span:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.workspace-window-dots span:nth-child(3) {
+  background: #28c840;
+}
+
+.workspace-live {
+  color: var(--detail-color);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.workspace-body {
+  padding: 16px;
+}
+
+/* EXCEL FORMULA BAR */
+
+.workspace-formula {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 10px;
+  margin-bottom: 12px;
+
+  background: #10241c;
+  border: 1px solid #21a36640;
+  border-radius: 6px;
+
+  color: #76dca4;
+  font-size: 12px;
+}
+
+.workspace-formula select {
+  padding: 6px 8px;
+
+  background: #142c23;
+  color: #e2e8f0;
+
+  border: 1px solid #21a36660;
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.workspace-formula code {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+/* EXCEL AND SQL TABLES */
+
+.workspace-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  font-size: 12px;
+  color: #d2dce6;
+}
+
+.workspace-table th,
+.workspace-table td {
+  padding: 10px 8px;
+
+  border: 1px solid #ffffff12;
+  text-align: left;
+}
+
+.workspace-table th {
+  background: color-mix(in srgb, var(--detail-color) 16%, #0b131b);
+
+  color: var(--detail-color);
+}
+
+.workspace-table tbody tr:nth-child(even) {
+  background: #ffffff03;
+}
+
+.workspace-table tbody tr:hover {
+  background: #ffffff08;
+}
+
+.workspace-result-row {
+  background: color-mix(
+    in srgb,
+    var(--detail-color) 15%,
+    transparent
+  ) !important;
+
+  color: var(--detail-color);
+  font-weight: 700;
+}
+
+/* POWER BI KPI CARDS */
+
+.workspace-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.workspace-kpis > div {
+  padding: 12px 8px;
+
+  background: #ffffff05;
+  border: 1px solid #ffffff12;
+  border-radius: 8px;
+}
+
+.workspace-kpis small {
+  display: block;
+  color: #a8b5c2;
+  font-size: 10px;
+}
+
+.workspace-kpis strong {
+  display: block;
+  margin-top: 8px;
+
+  color: var(--detail-color);
+  font-size: clamp(15px, 2vw, 24px);
+}
+
+/* ANIMATED DASHBOARD CHART */
+
+.workspace-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+
+  min-height: 170px;
+  margin-top: 20px;
+  padding: 10px 0;
+}
+
+.workspace-chart-column {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.workspace-chart-column strong {
+  color: var(--detail-color);
+  font-size: 11px;
+}
+
+.workspace-chart-column small {
+  color: #a8b5c2;
+  font-size: 10px;
+}
+
+.workspace-chart-bar {
+  width: 65%;
+  max-width: 45px;
+
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--detail-color) 20%, transparent),
+    var(--detail-color)
+  );
+
+  border-radius: 5px 5px 0 0;
+  transform-origin: bottom;
+
+  animation: workspaceBarReveal 0.8s ease both;
+}
+
+@keyframes workspaceBarReveal {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* CODE EDITOR */
+
+.workspace-code {
+  margin: 0 0 15px;
+  padding: 16px;
+
+  background: #050a11;
+  border: 1px solid #ffffff10;
+  border-radius: 8px;
+
+  color: #93c5fd;
+
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* RUN BUTTON */
+
+.workspace-run {
+  padding: 9px 14px;
+  margin-bottom: 12px;
+
+  background: color-mix(in srgb, var(--detail-color) 12%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--detail-color) 40%, transparent);
+
+  border-radius: 7px;
+
+  color: var(--detail-color);
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.workspace-run:hover {
+  background: color-mix(in srgb, var(--detail-color) 22%, transparent);
+}
+
+/* TERMINAL OUTPUT */
+
+.workspace-output {
+  padding: 14px;
+
+  background: #030a0e;
+  border-left: 2px solid var(--detail-color);
+  border-radius: 5px;
+
+  animation: workspaceReveal 0.4s ease both;
+}
+
+.workspace-output small {
+  color: #a8b5c2;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.workspace-output pre {
+  margin: 10px 0 0;
+
+  color: #65d9ad;
+
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ARCHITECTURE AND WORKFLOW */
+
+.workspace-flow {
+  max-width: 360px;
+  margin: auto;
+}
+
+.workspace-flow-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+
+  background: color-mix(in srgb, var(--detail-color) 8%, #0b131c);
+
+  border: 1px solid color-mix(in srgb, var(--detail-color) 30%, transparent);
+
+  border-radius: 8px;
+
+  color: #e2e8f0;
+  font-size: 12px;
+
+  animation: workspaceReveal 0.5s ease both;
+}
+
+.workspace-flow-node span {
+  color: var(--detail-color);
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
+
+.workspace-arrow {
+  padding: 5px;
+  text-align: center;
+  color: var(--detail-color);
+}
+
+@keyframes workspaceReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* WEBSITE PREVIEW */
+
+.workspace-web-preview {
+  padding: 25px 12px;
+
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--detail-color) 12%, transparent),
+    #080f18
+  );
+
+  border: 1px solid #ffffff12;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.workspace-web-preview small {
+  color: var(--detail-color);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.workspace-web-preview h3 {
+  color: #f1f5f9;
+  font-size: 20px;
+}
+
+.workspace-web-preview p {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+.workspace-footer {
+  padding: 10px;
+
+  border-top: 1px solid #ffffff10;
+
+  color: #8494a5;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .workspace-body {
+    padding: 10px;
+  }
+
+  .workspace-table {
+    font-size: 10px;
+  }
+
+  .workspace-table th,
+  .workspace-table td {
+    padding: 8px 5px;
+  }
+
+  .workspace-code {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .workspace-toolbar {
+    font-size: 9px;
+    padding: 10px;
+  }
+
+  .workspace-kpis small,
+  .workspace-chart-column small {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-chart-bar,
+  .workspace-flow-node,
+  .workspace-output {
+    animation: none;
+  }
+
+  .workspace-run {
+    transition: none;
+  }
+}

@@ -1,0 +1,246 @@
+/* MINIMAL PROFESSIONAL SKILL CARD */
+
+.minimal-skill-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 540px;
+  box-sizing: border-box;
+
+  margin: 20px auto;
+  padding: 24px;
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--detail-color) 7%, #0b141c),
+    rgba(5, 12, 20, 0.92)
+  );
+
+  backdrop-filter: blur(24px);
+
+  border: 1px solid color-mix(in srgb, var(--detail-color) 35%, transparent);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.25),
+    0 0 20px color-mix(in srgb, var(--detail-color) 8%, transparent);
+
+  animation: minimalSkillReveal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* LOGO AND TITLE */
+
+.minimal-skill-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding-right: 30px;
+}
+
+.minimal-skill-header img {
+  width: 36px;
+  height: 36px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.minimal-skill-header h2 {
+  margin: 0;
+
+  color: var(--detail-color);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* DESCRIPTION */
+
+.minimal-skill-card p {
+  margin: 15px 0 18px;
+
+  color: #c2cbd5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* SKILL TAGS */
+
+.minimal-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.minimal-skill-tags span {
+  padding: 6px 11px;
+
+  background: color-mix(in srgb, var(--detail-color) 9%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--detail-color) 15%, transparent);
+
+  border-radius: 6px;
+
+  color: #d0dae4;
+  font-size: 11px;
+}
+
+/* CLOSE BUTTON */
+
+.minimal-skill-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 28px;
+  height: 28px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+
+  background: #ffffff06;
+  color: #cbd5e1;
+
+  font-size: 19px;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.minimal-skill-close:hover {
+  background: #ffffff15;
+  color: #ffffff;
+}
+
+.minimal-skill-close:focus-visible {
+  outline: 2px solid var(--detail-color);
+  outline-offset: 3px;
+}
+
+/* LOGO COLOR CORRECTIONS */
+
+.minimal-skill-header img[src$="excel.svg"] {
+  filter: invert(35%) sepia(85%) saturate(800%) hue-rotate(105deg);
+}
+
+.minimal-skill-header img[src$="powerbi.svg"] {
+  filter: invert(85%) sepia(95%) saturate(1500%) hue-rotate(350deg);
+}
+
+.minimal-skill-header img[src$="github.svg"],
+.minimal-skill-header img[src$="express.svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* SMOOTH REVEAL */
+
+@keyframes minimalSkillReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .minimal-skill-card {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .minimal-skill-header h2 {
+    font-size: 17px;
+  }
+
+  .minimal-skill-header img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .minimal-skill-card p {
+    font-size: 12px;
+  }
+
+  .minimal-skill-tags span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minimal-skill-card {
+    animation: none;
+  }
+
+  .minimal-skill-close {
+    transition: none;
+  }
+}
+
+/* Compact Skill Information Box */
+
+.minimal-skill-card {
+  max-width: 420px;
+  padding: 18px;
+  margin: 12px auto;
+  border-radius: 14px;
+}
+
+.minimal-skill-header {
+  gap: 10px;
+}
+
+.minimal-skill-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.minimal-skill-header img {
+  width: 34px;
+  height: 34px;
+}
+
+.minimal-skill-card p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 12px 0;
+  color: #d2dbe3;
+}
+
+.minimal-skill-tags {
+  gap: 6px;
+}
+
+.minimal-skill-tags span {
+  font-size: 13px;
+  padding: 5px 9px;
+}
+
+@media (max-width: 768px) {
+  .minimal-skill-card {
+    padding: 14px;
+  }
+
+  .minimal-skill-header h2 {
+    font-size: 20px;
+  }
+
+  .minimal-skill-card p {
+    font-size: 14px;
+  }
+
+  .minimal-skill-tags span {
+    font-size: 12px;
+  }
+}
