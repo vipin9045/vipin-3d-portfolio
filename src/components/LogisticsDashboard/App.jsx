@@ -334,6 +334,86 @@ function ThreeBackdrop() {
   return <div className="three-bg" ref={ref} />;
 }
 
+import { Upload, Users, Box, AlertTriangle, Moon, Sun, X as CloseScene, Warehouse, CircleCheck, Package } from "lucide-react";
+import "./ControlRoom.css";
+
+// Synthetic records are only used in Demo mode.
+function exampleWeek(){
+ const records=[];
+ const volumes=[1490,1660,1910,1800,1770,1830,1876];
+ let id=0;
+ volumes.forEach((volume,d)=>{
+  for(let j=0;j<volume;j++,id++){
+   const k=id*7919%12336;
+   const number=k%64;
+   const location=number<26?"Badaun":number<48?"Bareilly":"Ujhani";
+   records.push({ShipmentId:"DEMO-"+(100001+id),HubName:location,AgentName:"Agent "+(number+1),
+    ParentHub:location==="Bareilly"?"Bareilly":"Badaun",CustomerPromiseDate:"2026-12-"+(24+d),
+    LatestShipmentStatus:k<792?"Out_For_Delivery":"Delivered"});
+  }
+ });
+ for(let j=0;j<144;j++){
+  for(const state of ["Delivered","Out_For_Delivery"]){
+   records.push({...records[j*73],ShipmentId:"DEMO-C"+j,LatestShipmentStatus:state});
+  }
+ }
+ return records;
+}
+
+function PromiseRange({from,to,changeFrom,changeTo,records}){
+ const ref=useRef(null);
+ const range=useMemo(()=>{
+  let first="",last="";
+  for(const row of records){
+   const day=normalizeCPD(row.CustomerPromiseDate);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+   if(!first||day<first)first=day;
+   if(day>last)last=day;
+  }
+  return [first,last];
+ },[records]);
+ const format=(day,year=true)=>day?new Date(day+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:year?"numeric":undefined}):"";
+ const [a,b]=from||to?[from,to]:range;
+ const caption=a&&b?(a===b?format(a):(a.slice(0,7)===b.slice(0,7)?Number(a.slice(-2)):format(a))+" – "+format(b)):a?"From "+format(a):b?"Until "+format(b):"All dates";
+ useEffect(()=>{
+   const close=e=>{if(!ref.current?.contains(e.target)||e.key==="Escape")ref.current.open=false};
+   document.addEventListener("pointerdown",close);
+   document.addEventListener("keydown",close);
+   return ()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",close)};
+ },[]);
+ return <details className="cr-date" ref={ref}>
+  <summary title="Customer promise date"><CalendarDays size={17}/>{caption}<ChevronDown size={14}/></summary>
+  <div><label>CPD from<input type="date" value={from} max={to||undefined} onChange={e=>changeFrom(e.target.value)}/></label>
+  <label>CPD to<input type="date" value={to} min={from||undefined} onChange={e=>changeTo(e.target.value)}/></label>
+  {from&&to&&from>to&&<small>Choose an end date on or after the start date.</small>}
+  <button onClick={()=>{changeFrom("");changeTo("")}}>All dates</button>
+  <button onClick={()=>{ref.current.open=false}}>Done</button></div></details>
+}
+function ControlScene({total, delivered, onOpen, locations}){
+ const [truck,show]=useState(false);
+ const [night,setNight]=useState(true);
+ useEffect(()=>{document.documentElement.dataset.yrlSky=night?"night":"day";window.dispatchEvent(new Event("yrl-sky"))},[night,truck]);
+ const points=[[14,91],[66,84],[86,77]];
+ return <section className={"cr-scene "+(truck?"is-truck ":"")+(night?"":"is-day")}>
+   <div className="cr-modes">
+     <button onClick={()=>setNight(!night)} aria-pressed={night}>{night?<Moon size={15}/>:<Sun size={15}/>}{night?"Night view":"Bright view"}</button>
+     <button onClick={()=>show(!truck)} aria-pressed={truck}>{truck?<CloseScene size={16}/>:<Box size={16}/>}{truck?"Close 3D":"3D truck"}</button>
+   </div>
+   <div className="cr-rate">
+     <span>Delivery rate</span>
+     <strong title="Delivered / all filtered shipment IDs, including conflicts">{total?(100*delivered/total).toFixed(1)+"%":"—"}</strong>
+     <button onClick={onOpen}>View shipments →</button>
+   </div>
+   {truck?<div className="cr-model"><YrlShowroom/></div>:
+    <div className="cr-route" aria-label="Illustrative hub locations">
+     <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 97 L140 91 Q310 90 465 92 T660 84 L860 77 L1000 71" />
+     </svg>
+     {locations.slice(0,3).map(({hub},i)=><React.Fragment key={hub}><b style={{left:points[i][0]+"%",top:points[i][1]+"%"}}/><span title={hub} style={{left:points[i][0]+"%",top:points[i][1]+"%"}}>{hub}</span></React.Fragment>)}
+    </div>}
+  </section>
+}
+
 export default function App() {
   const [hub, setHub] = useState("All Hubs"),
     [shift, setShift] = useState("All Shifts"),
@@ -347,10 +427,20 @@ export default function App() {
   const [agent, setAgent] = useState("All Agents");
   const [cpdFrom, setCpdFrom] = useState("");
   const [cpdTo, setCpdTo] = useState("");
-  const [uploadedData, setUploadedData] = useState([]);
+  const [sourceRows, setUploadedData] = useState([]);
   const [dataQuality, setDataQuality] = useState(null);
   const [fileName, setFileName] = useState("");
   const [uploadError, setUploadError] = useState("");
+  const [demoMode, showDemo] = useState(false);
+  const uploadedData = useMemo(()=>demoMode ? exampleWeek() : sourceRows,[sourceRows,demoMode]);
+  function chooseData(demo) {
+    if (demoMode === demo) return;
+    showDemo(demo);
+    setParentHub("All Parent Hubs"); setHub("All Hubs"); setAgent("All Agents");
+    setCpdFrom(""); setCpdTo(""); setStatus("All Status"); setSearch("");
+    setShipPage(1); setShift("All Shifts"); setRange("7D");
+    setUploadError("");
+  }
   const filterOptions = useMemo(() => {
     const getUnique = (records, column) =>
       [
@@ -476,7 +566,7 @@ export default function App() {
     [
       "Total Shipments",
       filteredShipments.length + filteredConflicts.length,
-      Boxes,
+      Package,
       "blue",
     ],
     [
@@ -484,7 +574,7 @@ export default function App() {
       filteredShipments.filter(
         (row) => row.LatestShipmentStatus === "Delivered",
       ).length,
-      PackageCheck,
+      CircleCheck,
       "green",
     ],
     [
@@ -495,7 +585,7 @@ export default function App() {
       Truck,
       "yellow",
     ],
-    ["Conflicting Shipments", filteredConflicts.length, Activity, "purple"],
+    ["Conflicts", filteredConflicts.length, AlertTriangle, "purple"],
   ];
   const hubData = useMemo(() => {
     const map = new Map();
@@ -697,7 +787,7 @@ export default function App() {
 
     link.href = url;
     link.download =
-      `YRL_Shipments_${new Date().toISOString().slice(0,10)}.csv`;
+      `YRL_${demoMode?"DEMO_":""}Shipments_${new Date().toISOString().slice(0,10)}.csv`;
 
     document.body.appendChild(link);
     link.click();
@@ -718,7 +808,9 @@ export default function App() {
 
       setUploadedData(result.cleanedRows);
       setDataQuality(result);
-      setFileName(file.name);
+      setFileName(file.name); showDemo(false); setShipPage(1);
+      setParentHub("All Parent Hubs"); setHub("All Hubs"); setAgent("All Agents");
+      setCpdFrom("");setCpdTo("");setStatus("All Status");setSearch("");
 
       console.table({
         "Raw Records": result.totalRecords,
@@ -760,14 +852,14 @@ export default function App() {
   const nav = [
     ["Overview", LayoutDashboard],
     ["Shipments", Truck],
-["Agent Performance", PackageCheck],
+["Agent Performance", ChartNoAxesCombined],
     ["Fleet & Routes", Route],
     ["Hub Performance", MapPin],
-    ["Root Cause Analysis", Activity],
+    ["Root Cause Analysis", Search],
     ["Reports", ChartNoAxesCombined],
   ];
   return (
-    <div className="shell">
+    <div className="shell yrl-control">
       <aside data-yrl-drawer="" className={`sidebar ${mobile ? "open" : ""}`}>
         <div className="brand">
           <div className="brand-logo">
@@ -803,7 +895,7 @@ export default function App() {
           <small>Operational Analytics</small>
         </div>
       </aside>
-      <main data-yrl-phone="" className="yvmain main"><style>{"\n[data-yrl-phone] .yrl-filter-toggle{display:none!important}\n@media(max-width:850px){\n:has(>main[data-yrl-phone]):has(>aside.sidebar){display:block!important;width:100%!important;min-width:0!important}\nbody aside.sidebar[data-yrl-drawer]{position:fixed!important;inset:0 auto 0 0!important;z-index:9999!important;display:none!important;flex-direction:column!important;width:min(88vw,320px)!important;max-width:100%!important;height:100dvh!important;overflow:auto!important;transform:none!important;box-sizing:border-box;padding:16px!important;background:#081b31!important}\nbody aside.sidebar[data-yrl-drawer].open{display:flex!important;box-shadow:0 0 0 100vmax #020b18ab}\naside.sidebar[data-yrl-drawer] .brand{display:flex;flex-wrap:wrap;margin-bottom:12px;padding:4px 0 12px}\naside.sidebar[data-yrl-drawer] :is(.close,.nav,a){min-height:44px!important;white-space:normal!important;flex-shrink:0!important}\naside.sidebar[data-yrl-drawer] .close{display:grid!important;place-items:center;width:44px}\naside.sidebar[data-yrl-drawer] :has(>.nav){display:flex!important;flex-direction:column!important;overflow:visible!important}\nmain[data-yrl-phone]{margin:0!important;width:100%!important;min-width:0!important;padding:12px!important;box-sizing:border-box}\nmain[data-yrl-phone] header.top{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;gap:12px!important;align-items:center}\nmain[data-yrl-phone] .hamb{display:grid!important;width:44px;height:44px;place-items:center}\nmain[data-yrl-phone] header.top>div:first-of-type{display:block!important;min-width:0}\nmain[data-yrl-phone] .crumb{font-size:12px;margin-bottom:4px}\nmain[data-yrl-phone] header.top h1{font-size:clamp(18px,5vw,23px)!important;line-height:1.2;overflow-wrap:normal}\nmain[data-yrl-phone] .top-right{grid-column:1/-1;margin:0!important;flex-wrap:wrap!important;gap:8px!important}\nmain[data-yrl-phone] .top-right button{font-size:13px!important;min-height:44px}\nmain[data-yrl-phone] [data-yrl-filters]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px 12px!important;gap:10px!important}\nmain[data-yrl-phone] [data-yrl-filters]>.yrl-filter-toggle{display:flex!important;grid-column:1/-1;align-items:center;justify-content:space-between;min-height:44px;background:transparent;color:#eef7ff;border:0;font:inherit;font-weight:600;padding:0 4px}\nmain[data-yrl-phone] .yrl-filter-toggle span{color:#50e5bb;font-size:13px}\nmain[data-yrl-phone] [data-yrl-filters] :is(.filter-title,.filter-spacer),main[data-yrl-phone] [data-yrl-filters]:has(>.yrl-filter-toggle[aria-expanded=false])>:not(.yrl-filter-toggle){display:none!important}\nmain[data-yrl-phone] [data-yrl-filters] label{font-size:13px!important;min-width:0;display:grid;gap:5px}\nmain[data-yrl-phone] [data-yrl-filters] :is(input,select){width:100%;min-width:0;box-sizing:border-box;font-size:16px;min-height:44px}\nmain[data-yrl-phone] .hero{height:auto!important;display:flex;flex-direction:column;padding:16px!important;gap:10px}\nmain[data-yrl-phone] .hero :is(.hero-content,.hero-foot,.hero-image){position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important}\nmain[data-yrl-phone] :has(>.hero-image)>.hero-content,main[data-yrl-phone] :has(>.hero-image)>:has(h2):not(.hero-image){position:relative!important;inset:auto!important;transform:none!important;flex:none!important;order:0}\nmain[data-yrl-phone] .hero-image:has(canvas,.yrl-showroom){flex:none!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(220px,60vw,310px)!important;order:1}\nmain[data-yrl-phone] .hero-foot{order:2}\nmain[data-yrl-phone] .hero p{font-size:14px;line-height:1.5}\nmain[data-yrl-phone] .hero-actions{flex-wrap:wrap;gap:10px}\nmain[data-yrl-phone] .hero-actions :is(button,span){font-size:13px}\nmain[data-yrl-phone] .hero-actions button{min-height:44px}\nmain[data-yrl-phone] .kpis{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\nmain[data-yrl-phone] .kpi{min-width:0;overflow-wrap:anywhere}\nmain[data-yrl-phone] .kpi :is(span,small){font-size:12px}\nmain[data-yrl-phone] :is(.grid-two,.grid-three){grid-template-columns:minmax(0,1fr)!important}\nmain[data-yrl-phone] :is(.panel,.recharts-responsive-container,.table-wrap){min-width:0!important;max-width:100%!important;box-sizing:border-box}\nmain[data-yrl-phone] .table-wrap{overflow-x:auto}\n}\n@media(max-width:380px){main[data-yrl-phone] [data-yrl-filters]{grid-template-columns:minmax(0,1fr)!important}}\n"}</style><style>{"main.yvmain{min-width:0}\n.yvmain input[type=date]{color-scheme:dark;background:#10283f;color:#eef8ff;border:1px solid #31526b;border-radius:8px;padding:8px}\n@media(max-width:1050px){\n:has(>main.yvmain){display:block!important;max-width:100%!important;width:100%!important;height:auto!important;overflow:visible!important}\n:has(>main.yvmain)>:is(aside,.sidebar,:has(.nav)){display:block!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;box-sizing:border-box;padding:12px!important}\n:has(>main.yvmain)>:is(aside,.sidebar) :is(.sidebar-footer,.side-footer,.side-bottom,.nav-label){display:none!important}\n:has(>main.yvmain) :has(>.nav){display:flex!important;flex-flow:row nowrap!important;gap:6px!important;overflow-x:auto!important;max-width:100%;scrollbar-width:thin}\n:has(>main.yvmain) .nav{display:flex!important;flex:0 0 auto!important;align-items:center;width:auto!important;padding:12px!important;font-size:13px!important;white-space:nowrap}\nmain.yvmain{margin:0!important;padding:12px!important;width:100%!important;max-width:100%!important;box-sizing:border-box;overflow:visible!important;height:auto!important}\n.yvmain *{box-sizing:border-box}\n.yvmain :is(header,.topbar,.actions,.top-actions,.panel-head,.header-actions,.table-wrap>div){flex-wrap:wrap!important;gap:9px!important;max-width:100%}\n.yvmain :is(header,.topbar,.top-actions,header>div,.topbar>div){display:flex!important;flex-wrap:wrap!important;min-width:0;overflow-wrap:anywhere;gap:10px}\n.yvmain h1{font-size:clamp(21px,5vw,30px)!important}\n.yvmain :is(.filters,.filter-bar,:has(>label input[type=date])){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\n.yvmain label:has(select,input[type=date]){display:grid!important;gap:6px;min-width:0!important;width:100%!important}\n.yvmain :is(select,input:not([type=file])){min-width:0!important;max-width:100%!important;width:100%!important;min-height:42px;font-size:16px!important}\n.yvmain :is(.kpis,:has(>.kpi),.ytcards){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\n.yvmain :is(.grid-two,.grid-three,:has(>article.panel)){grid-template-columns:minmax(0,1fr)!important}\n.yvmain :is(.panel,.kpi,.ytabs,.table-wrap,.search){min-width:0!important;max-width:100%!important}\n.yvmain :is(.panel,.kpi){padding:13px!important;height:auto!important}\n.yvmain .kpi strong{font-size:24px!important}\n.yvmain :is(.table-wrap,.ytscroll,:has(>table)){overflow-x:auto!important;max-width:100%;min-width:0}\n.yvmain table{width:max-content!important;min-width:100%!important}\n.yvmain button{min-height:40px;white-space:normal}\n}\n@media(max-width:800px){\n}\n@media(max-width:370px){.yvmain :is(.filters,.filter-bar,:has(>label input[type=date]),.ytcards){grid-template-columns:minmax(0,1fr)!important}}\n.yv{min-width:0;padding:clamp(14px,2vw,28px);background:linear-gradient(115deg,#102c46,#091c33);border:1px solid #294962;border-radius:18px;color:#e9f6ff;font-size:14px}\n.yv h2{margin:7px 0;color:#fff;font-size:clamp(20px,3vw,27px)}.yv p,.yv span{color:#b3cce1;line-height:1.65}\n.yv small{letter-spacing:2px;font-weight:bold;color:#17dcab}.yv b{color:#35eab9;overflow-wrap:anywhere}\n.yvtools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}.yvtools span{margin-left:auto}\n.yv input,.yv button{border:1px solid #345771;border-radius:10px;background:#0b233b;color:#c5e9ff;padding:11px 14px;font:inherit;max-width:100%}\n.yv button{cursor:pointer}.yv button:hover,.yv button[aria-pressed=true]{background:#083f41;border-color:#05b590;color:#3bf1b9}\n.yvscroll{max-height:390px;overflow:auto;scrollbar-width:thin;scrollbar-color:#1dbbad #081b30}\n.yvlink{display:grid;align-items:center;text-align:center;grid-template-columns:1fr 1.3fr 1fr;gap:15px;background:#061b2e;margin:8px 4px;padding:15px;border:1px solid #21435b;border-radius:12px;font-size:13px}\n.yvlink b{background:#11d8af19;border-radius:9px;padding:14px 6px}.yvlink b:last-child{color:#55c5ff;background:#1b9dff1c}\n.yvroad{height:3px;margin:17px 0;background:linear-gradient(90deg,#09dca6,#26a6ff);position:relative}\n.yvroad svg,.yvroad i{position:absolute;top:50%;transform:translateY(-50%);left:calc(50% - 12px);background:#061b2e;color:#32e8bf}\n.yvroad i{width:10px;height:10px;background:#44efd0;left:calc(50% - 5px);border-radius:50%}\n@media(prefers-reduced-motion:no-preference){.yvroad svg{animation:yrlGo 5s linear infinite}}\n@keyframes yrlGo{from{left:0}to{left:calc(100% - 24px)}}\n.yvitem{border-top:1px solid #25405a;padding:7px 0}.yvtrack,.yvtrack div{border-radius:7px;height:9px;background:#1b3952}.yvtrack>div{background:#1e9ff3}.yvtrack>div>div{background:#13d797}\n.yvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.yvgrid button{text-align:left;padding:18px}.yvgrid strong{display:block;color:#43c5ff;font-size:22px;margin:14px 0}\n@media(max-width:700px){.yvlink{grid-template-columns:1fr}.yvtools span{margin-left:0}.yvmain .yvwrap,.yvmain .yvwrap>article{min-width:0;max-width:100%}.yvwrap>article>div:has(table){overflow-x:auto!important}}\n"}</style>
+      <main data-yrl-phone="" className="yvmain main"><style>{"\n[data-yrl-phone] .yrl-filter-toggle{display:none!important}\n@media(max-width:850px){\n:has(>main[data-yrl-phone]):has(>aside.sidebar){display:block!important;width:100%!important;min-width:0!important}\nbody aside.sidebar[data-yrl-drawer]{position:fixed!important;inset:0 auto 0 0!important;z-index:9999!important;display:none!important;flex-direction:column!important;width:min(88vw,320px)!important;max-width:100%!important;height:100dvh!important;overflow:auto!important;transform:none!important;box-sizing:border-box;padding:16px!important;background:#081b31!important}\nbody aside.sidebar[data-yrl-drawer].open{display:flex!important;box-shadow:0 0 0 100vmax #020b18ab}\naside.sidebar[data-yrl-drawer] .brand{display:flex;flex-wrap:wrap;margin-bottom:12px;padding:4px 0 12px}\naside.sidebar[data-yrl-drawer] :is(.close,.nav,a){min-height:44px!important;white-space:normal!important;flex-shrink:0!important}\naside.sidebar[data-yrl-drawer] .close{display:grid!important;place-items:center;width:44px}\naside.sidebar[data-yrl-drawer] :has(>.nav){display:flex!important;flex-direction:column!important;overflow:visible!important}\nmain[data-yrl-phone]{margin:0!important;width:100%!important;min-width:0!important;padding:12px!important;box-sizing:border-box}\nmain[data-yrl-phone] header.top{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;gap:12px!important;align-items:center}\nmain[data-yrl-phone] .hamb{display:grid!important;width:44px;height:44px;place-items:center}\nmain[data-yrl-phone] header.top>div:first-of-type{display:block!important;min-width:0}\nmain[data-yrl-phone] .crumb{font-size:12px;margin-bottom:4px}\nmain[data-yrl-phone] header.top h1{font-size:clamp(18px,5vw,23px)!important;line-height:1.2;overflow-wrap:normal}\nmain[data-yrl-phone] .top-right{grid-column:1/-1;margin:0!important;flex-wrap:wrap!important;gap:8px!important}\nmain[data-yrl-phone] .top-right button{font-size:13px!important;min-height:44px}\nmain[data-yrl-phone] [data-yrl-filters]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px 12px!important;gap:10px!important}\nmain[data-yrl-phone] [data-yrl-filters]>.yrl-filter-toggle{display:flex!important;grid-column:1/-1;align-items:center;justify-content:space-between;min-height:44px;background:transparent;color:#eef7ff;border:0;font:inherit;font-weight:600;padding:0 4px}\nmain[data-yrl-phone] .yrl-filter-toggle span{color:#50e5bb;font-size:13px}\nmain[data-yrl-phone] [data-yrl-filters] :is(.filter-title,.filter-spacer),main[data-yrl-phone] [data-yrl-filters]:has(>.yrl-filter-toggle[aria-expanded=false])>:not(.yrl-filter-toggle){display:none!important}\nmain[data-yrl-phone] [data-yrl-filters] label{font-size:13px!important;min-width:0;display:grid;gap:5px}\nmain[data-yrl-phone] [data-yrl-filters] :is(input,select){width:100%;min-width:0;box-sizing:border-box;font-size:16px;min-height:44px}\nmain[data-yrl-phone] .hero{height:auto!important;display:flex;flex-direction:column;padding:16px!important;gap:10px}\nmain[data-yrl-phone] .hero :is(.hero-content,.hero-foot,.hero-image){position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important}\nmain[data-yrl-phone] :has(>.hero-image)>.hero-content,main[data-yrl-phone] :has(>.hero-image)>:has(h2):not(.hero-image){position:relative!important;inset:auto!important;transform:none!important;flex:none!important;order:0}\nmain[data-yrl-phone] .hero-image:has(canvas,.yrl-showroom){flex:none!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(220px,60vw,310px)!important;order:1}\nmain[data-yrl-phone] .hero-foot{order:2}\nmain[data-yrl-phone] .hero p{font-size:14px;line-height:1.5}\nmain[data-yrl-phone] .hero-actions{flex-wrap:wrap;gap:10px}\nmain[data-yrl-phone] .hero-actions :is(button,span){font-size:13px}\nmain[data-yrl-phone] .hero-actions button{min-height:44px}\nmain[data-yrl-phone] .kpis{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\nmain[data-yrl-phone] .kpi{min-width:0;overflow-wrap:anywhere}\nmain[data-yrl-phone] .kpi :is(span,small){font-size:12px}\nmain[data-yrl-phone] :is(.grid-two,.grid-three){grid-template-columns:minmax(0,1fr)!important}\nmain[data-yrl-phone] :is(.panel,.recharts-responsive-container,.table-wrap){min-width:0!important;max-width:100%!important;box-sizing:border-box}\nmain[data-yrl-phone] .table-wrap{overflow-x:auto}\n}\n@media(max-width:380px){main[data-yrl-phone] [data-yrl-filters]{grid-template-columns:minmax(0,1fr)!important}}\n"}</style><style>{"main.yvmain{min-width:0}\n.yvmain input[type=date]{color-scheme:dark;background:#10283f;color:#eef8ff;border:1px solid #31526b;border-radius:8px;padding:8px}\n@media(max-width:850px){\n:has(>main.yvmain){display:block!important;max-width:100%!important;width:100%!important;height:auto!important;overflow:visible!important}\n:has(>main.yvmain)>:is(aside,.sidebar,:has(.nav)){display:block!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;box-sizing:border-box;padding:12px!important}\n:has(>main.yvmain)>:is(aside,.sidebar) :is(.sidebar-footer,.side-footer,.side-bottom,.nav-label){display:none!important}\n:has(>main.yvmain) :has(>.nav){display:flex!important;flex-flow:row nowrap!important;gap:6px!important;overflow-x:auto!important;max-width:100%;scrollbar-width:thin}\n:has(>main.yvmain) .nav{display:flex!important;flex:0 0 auto!important;align-items:center;width:auto!important;padding:12px!important;font-size:13px!important;white-space:nowrap}\nmain.yvmain{margin:0!important;padding:12px!important;width:100%!important;max-width:100%!important;box-sizing:border-box;overflow:visible!important;height:auto!important}\n.yvmain *{box-sizing:border-box}\n.yvmain :is(header,.topbar,.actions,.top-actions,.panel-head,.header-actions,.table-wrap>div){flex-wrap:wrap!important;gap:9px!important;max-width:100%}\n.yvmain :is(header,.topbar,.top-actions,header>div,.topbar>div){display:flex!important;flex-wrap:wrap!important;min-width:0;overflow-wrap:anywhere;gap:10px}\n.yvmain h1{font-size:clamp(21px,5vw,30px)!important}\n.yvmain :is(.filters,.filter-bar,:has(>label input[type=date])){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\n.yvmain label:has(select,input[type=date]){display:grid!important;gap:6px;min-width:0!important;width:100%!important}\n.yvmain :is(select,input:not([type=file])){min-width:0!important;max-width:100%!important;width:100%!important;min-height:42px;font-size:16px!important}\n.yvmain :is(.kpis,:has(>.kpi),.ytcards){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\n.yvmain :is(.grid-two,.grid-three,:has(>article.panel)){grid-template-columns:minmax(0,1fr)!important}\n.yvmain :is(.panel,.kpi,.ytabs,.table-wrap,.search){min-width:0!important;max-width:100%!important}\n.yvmain :is(.panel,.kpi){padding:13px!important;height:auto!important}\n.yvmain .kpi strong{font-size:24px!important}\n.yvmain :is(.table-wrap,.ytscroll,:has(>table)){overflow-x:auto!important;max-width:100%;min-width:0}\n.yvmain table{width:max-content!important;min-width:100%!important}\n.yvmain button{min-height:40px;white-space:normal}\n}\n@media(max-width:800px){\n}\n@media(max-width:370px){.yvmain :is(.filters,.filter-bar,:has(>label input[type=date]),.ytcards){grid-template-columns:minmax(0,1fr)!important}}\n.yv{min-width:0;padding:clamp(14px,2vw,28px);background:linear-gradient(115deg,#102c46,#091c33);border:1px solid #294962;border-radius:18px;color:#e9f6ff;font-size:14px}\n.yv h2{margin:7px 0;color:#fff;font-size:clamp(20px,3vw,27px)}.yv p,.yv span{color:#b3cce1;line-height:1.65}\n.yv small{letter-spacing:2px;font-weight:bold;color:#17dcab}.yv b{color:#35eab9;overflow-wrap:anywhere}\n.yvtools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}.yvtools span{margin-left:auto}\n.yv input,.yv button{border:1px solid #345771;border-radius:10px;background:#0b233b;color:#c5e9ff;padding:11px 14px;font:inherit;max-width:100%}\n.yv button{cursor:pointer}.yv button:hover,.yv button[aria-pressed=true]{background:#083f41;border-color:#05b590;color:#3bf1b9}\n.yvscroll{max-height:390px;overflow:auto;scrollbar-width:thin;scrollbar-color:#1dbbad #081b30}\n.yvlink{display:grid;align-items:center;text-align:center;grid-template-columns:1fr 1.3fr 1fr;gap:15px;background:#061b2e;margin:8px 4px;padding:15px;border:1px solid #21435b;border-radius:12px;font-size:13px}\n.yvlink b{background:#11d8af19;border-radius:9px;padding:14px 6px}.yvlink b:last-child{color:#55c5ff;background:#1b9dff1c}\n.yvroad{height:3px;margin:17px 0;background:linear-gradient(90deg,#09dca6,#26a6ff);position:relative}\n.yvroad svg,.yvroad i{position:absolute;top:50%;transform:translateY(-50%);left:calc(50% - 12px);background:#061b2e;color:#32e8bf}\n.yvroad i{width:10px;height:10px;background:#44efd0;left:calc(50% - 5px);border-radius:50%}\n@media(prefers-reduced-motion:no-preference){.yvroad svg{animation:yrlGo 5s linear infinite}}\n@keyframes yrlGo{from{left:0}to{left:calc(100% - 24px)}}\n.yvitem{border-top:1px solid #25405a;padding:7px 0}.yvtrack,.yvtrack div{border-radius:7px;height:9px;background:#1b3952}.yvtrack>div{background:#1e9ff3}.yvtrack>div>div{background:#13d797}\n.yvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.yvgrid button{text-align:left;padding:18px}.yvgrid strong{display:block;color:#43c5ff;font-size:22px;margin:14px 0}\n@media(max-width:700px){.yvlink{grid-template-columns:1fr}.yvtools span{margin-left:0}.yvmain .yvwrap,.yvmain .yvwrap>article{min-width:0;max-width:100%}.yvwrap>article>div:has(table){overflow-x:auto!important}}\n"}</style>
         <header className="top">
           <button className="hamb" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
             <Menu />
@@ -814,19 +906,32 @@ export default function App() {
             </div>
             <h1>
               {active === "Overview"
-                ? "Logistics Performance Overview"
+                ? "Logistics Control Room"
                 : active}
             </h1>
           </div>
           <div className="top-right">
-            <span className="sample">
-              <i /> {fileName ? "EXCEL DATA" : "DEMO DATA"}
-            </span>
-            <button className="export" onClick={exportCsv}>
+            <style>{`
+              .yrl-control .yrl-data-mode{display:flex;align-items:center;padding:3px;gap:3px;border:1px solid #31516d;background:#05101f;border-radius:11px}
+              .yrl-control .yrl-data-mode button{border:none;border-radius:8px;min-height:34px;font-size:13px;font-weight:700;padding:6px 14px;color:#b8cce1;cursor:pointer;background:transparent}
+              .yrl-control .yrl-data-mode button[aria-pressed=true]{color:#49ffcc;background:#103b38;box-shadow:inset 0 0 0 1px #25977a}
+              .yrl-control .yrl-data-mode button:first-child[aria-pressed=true]{color:#ffd584;background:#3d301c;box-shadow:inset 0 0 0 1px #a88339}
+              .yrl-control .yrl-data-mode button:focus-visible{outline:2px solid white}
+              .yrl-control .yrl-data-mode button:hover{color:white}
+              .yrl-control .cr-source-hint{font-size:13px;color:#b0cde1;margin:0 0 12px}
+              .yrl-control .cr-source-hint[data-demo=true]{color:#ffcf7b}
+              .yrl-control .top .export:disabled{opacity:.55;cursor:default}
+              @media(max-width:850px){.yrl-control .yrl-data-mode{flex:1 0 100%;box-sizing:border-box}.yrl-control .yrl-data-mode button{flex:1;min-height:42px}}
+            `}</style>
+            <div className="yrl-data-mode" role="group" aria-label="Data source">
+              <button type="button" aria-pressed={demoMode} onClick={()=>chooseData(true)}>Demo</button>
+              <button type="button" aria-pressed={!demoMode} onClick={()=>chooseData(false)}>Real Data</button>
+            </div>
+            <button className="export" disabled={!filteredShipments.length} onClick={exportCsv}>
               <Download size={16} /> Export CSV
             </button>
-            <label className="upload-excel">
-              Import Excel
+            <label className="upload-excel" tabIndex={0} onKeyDown={e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();e.currentTarget.querySelector("input").click()}}}>
+              <Upload size={16}/> Import Excel
               <input
                 type="file"
                 accept=".xlsx"
@@ -835,7 +940,7 @@ export default function App() {
               />
             </label>
 
-            {fileName && (
+            {!demoMode && fileName && (
               <span>
                 {fileName} | {uploadedData.length} records
               </span>
@@ -846,7 +951,11 @@ export default function App() {
             )}
             <div className="user">VS</div>
           </div>
-        </header><YrlLocalControls rows={uploadedData} name={fileName} loadRows={setUploadedData} loadName={setFileName}/>
+        </header>
+        {(demoMode || !fileName) && <div className="cr-source-hint" data-demo={demoMode} role="status">
+          {demoMode ? "Demo · Sample shipments only" : "No workbook loaded. Select Import Excel to view your shipments."}
+        </div>}
+        <div hidden={demoMode}><YrlLocalControls rows={sourceRows} name={fileName} loadRows={setUploadedData} loadName={setFileName}/></div>
         <div data-yrl-filters="" className="filters"><button type="button" className="yrl-filter-toggle" aria-expanded={yrlFiltersOpen} onClick={()=>setYrlFiltersOpen(v=>!v)}>Filters <span>{yrlFiltersOpen?"Hide −":"Show +"}</span></button>
           <div className="filter-title">
             <Filter size={15} /> Filters
@@ -869,7 +978,7 @@ export default function App() {
           </label>
 
           <label>
-            Hub Name
+            Hub
             <select
               value={hub}
               onChange={(e) => {
@@ -885,7 +994,7 @@ export default function App() {
           </label>
 
           <label>
-            Agent Name
+            Agent
             <select value={agent} onChange={(e) => setAgent(e.target.value)}>
               <option>All Agents</option>
               {filterOptions.agents.map((x) => (
@@ -895,7 +1004,7 @@ export default function App() {
           </label>
 
           <label>
-            Shipment Status
+            Status
             <select value={status} onChange={(e) => setStatus(e.target.value)}>
               <option>All Status</option>
               {filterOptions.statuses.map((x) => (
@@ -904,24 +1013,7 @@ export default function App() {
             </select>
           </label>
 
-          <label>
-            CPD From
-            <input
-              type="date"
-              value={cpdFrom}
-              onChange={(e) => setCpdFrom(e.target.value)}
-            />
-          </label>
-
-          <label>
-            CPD To
-            <input
-              type="date"
-              value={cpdTo}
-              onChange={(e) => setCpdTo(e.target.value)}
-            />
-          </label>
-
+          <PromiseRange from={cpdFrom} to={cpdTo} changeFrom={setCpdFrom} changeTo={setCpdTo} records={uploadedData}/>
           <div className="filter-spacer" />
           <button
             className="reset"
@@ -937,64 +1029,24 @@ export default function App() {
               setRange("7D");
             }}
           >
-            Reset filters
+            Reset
           </button>
         </div>
         
 {active==="Agent Performance" ? (
- <YRLAgentDashboard rows={filteredShipments} dateFn={normalizeCPD}/>
+ <YRLAgentDashboard key={String(demoMode)} rows={filteredShipments} dateFn={normalizeCPD}/>
 ) : active==="Overview" ? (
 
           <>
-            <section className="hero">
-              
-              <div className="hero-content">
-                <div className="eyebrow">YRL • DATA-DRIVEN ROAD LOGISTICS</div>
-                <h2>
-                  Every Shipment.
-                  <br />
-                  <em>One Clear Picture.</em>
-                </h2>
-                <p>
-                  Monitor delivery performance, fleet movement and hub
-                  operations from one intelligence workspace.
-                </p>
-                <div className="hero-actions">
-                  <button onClick={() => setActive("Shipments")}>
-                    Explore shipments <ArrowUpRight size={16} />
-                  </button>
-                  <span>
-                    <i /> Operations overview
-                  </span>
-                </div>
-              </div>
-              <div className="hero-image"><style>{"main.yvmain :has(>.hero-image){position:relative;isolation:isolate}\nmain.yvmain .hero-image:has(.yrl-showroom){position:absolute!important;inset:0 0 0 auto!important;width:49%!important;height:100%!important;pointer-events:auto!important;z-index:3!important;background:radial-gradient(ellipse,#13528388,transparent 72%)!important}\nmain.yvmain .yrl-showroom{position:absolute;inset:0 13% 0 0;display:grid;place-items:center;touch-action:pan-y;cursor:grab;outline-offset:-4px}\nmain.yvmain .yrl-showroom:active{cursor:grabbing}\nmain.yvmain .yrl-showroom canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;filter:none!important;pointer-events:auto!important}\n.yrl-showroom[data-ready] span{display:none}\n.yrl-showroom[data-ready]::after{content:\"Drag to rotate\";font-size:11px;position:absolute;bottom:5%;color:#aed3ee;pointer-events:none}\nmain.yvmain .hero-stat{position:absolute;bottom:12px;right:12px;z-index:4;pointer-events:none}\n@media(max-width:1050px){\nmain.yvmain :has(>.hero-image){display:flex!important;flex-direction:column!important;align-items:stretch!important;height:auto!important;max-height:none!important;padding:16px!important;gap:10px!important}\nmain.yvmain :has(>.hero-image)>:not(canvas,.hero-image,.hero-3d,.hero-bg,.three-backdrop){max-width:100%!important;width:100%!important}\nmain.yvmain .hero-image:has(.yrl-showroom){position:relative!important;inset:auto!important;width:100%!important;min-height:210px!important;height:clamp(210px,55vw,300px)!important}\nmain.yvmain .yrl-showroom{inset:0 0 24px}\nmain.yvmain .hero-stat{bottom:0;right:0;display:flex;align-items:center;gap:5px}\nmain.yvmain .hero-foot{position:relative!important;inset:auto!important;flex-wrap:wrap;line-height:1.7}\nmain.yvmain .yrl-showroom::after{bottom:-8px;left:5px}\n}\n\nmain.yvmain .hero-image:has(.yrl-showroom){display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;min-width:0!important}\nmain.yvmain .yrl-showroom{user-select:none;pointer-events:auto!important}\nmain.yvmain .hero-image .hero-stat{max-width:42%}\n@media(min-width:1051px){main.yvmain .hero-image .hero-stat{padding:8px 10px;right:8px;bottom:8px}main.yvmain .hero-image .hero-stat b{font-size:20px}}\n"}</style><YrlShowroom/>
-                {/* Optional local visual */}
-                <div className="hero-stat">
-                  <b>{filteredShipments.length + filteredConflicts.length}</b>
-                  <small>Filtered shipments</small>
-                </div>
-              </div>
-              <div className="hero-foot">
-                {new Set(filteredShipments.map(r=>String(r.HubName??"").trim()).filter(Boolean)).size} Hubs <span>•</span> LAST-MILE & LINE-HAUL <span>•</span>{" "}
-                PERFORMANCE INTELLIGENCE
-              </div>
-            </section>
+            <ControlScene total={kpis[0][1]} delivered={kpis[1][1]} locations={!demoMode?hubData:[...hubData].sort((a,b)=>["Badaun","Ujhani","Bareilly"].indexOf(a.hub)-["Badaun","Ujhani","Bareilly"].indexOf(b.hub))} onOpen={()=>setActive("Shipments")}/>
             <section className="kpis">
               {kpis.map(([name, value, I, color]) => (
                 <button
                   className={`kpi ${color}`}
                   key={name}
                   onClick={() => {
-                    setStatus(
-                      name === "Delivered"
-                        ? "Delivered"
-                        : name === "Pending"
-                          ? "Pending"
-                          : name === "Return Shipments"
-                            ? "Returned"
-                            : "All Status",
-                    );
+                    if(name==="Conflicts"){setActive("Root Cause Analysis");return}
+                    setStatus(name==="Delivered"?"Delivered":name==="Out for Delivery"?"Out_For_Delivery":"All Status");
                     setActive("Shipments");
                   }}
                 >
@@ -1002,7 +1054,7 @@ export default function App() {
                     <span>{name}</span>
                     <I size={19} />
                   </div>
-                  <strong>{value}</strong>
+                  <strong>{value.toLocaleString("en-US")}</strong>
                   <small>
                     {name === "Total Shipments"
                       ? "Across selected filters"
@@ -1013,7 +1065,7 @@ export default function App() {
               <div className="kpi revenue">
                 <div className="kpi-top">
                   <span>Total Hubs</span>
-                  <MapPin size={19} />
+                  <Warehouse size={19} />
                 </div>
                 <strong>
                   {
@@ -1030,7 +1082,7 @@ export default function App() {
               <div className="kpi success">
                 <div className="kpi-top">
                   <span>Total Agents</span>
-                  <Boxes size={19} />
+                  <Users size={19} />
                 </div>
                 <strong>
                   {
@@ -1048,14 +1100,14 @@ export default function App() {
               <article className="panel chart-panel">
                 <div className="panel-head">
                   <div>
-                    <h3>CPD-wise Shipment Analysis</h3>
+                    <h3>Shipment trends</h3>
                     <p>Shipments by Customer Promise Date</p>
                   </div>
                   <span className="legend">
                     <i /> Shipments <i className="lg-green" /> Delivered
                   </span>
                 </div>
-                <ResponsiveContainer width="100%" height={230}>
+                <ResponsiveContainer width="100%" height={166}>
                   <AreaChart data={trend}>
                     <defs>
                       <linearGradient id="blueArea" x1="0" y1="0" x2="0" y2="1">
@@ -1072,8 +1124,8 @@ export default function App() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke="#1b3552" strokeDasharray="3 3" />
-                    <XAxis dataKey="day" stroke="#8ca4bf" tickLine={false} />
-                    <YAxis stroke="#8ca4bf" tickLine={false} />
+                    <XAxis dataKey="day" stroke="#9ab6cd" tickLine={false} minTickGap={14} tickFormatter={day=>/^\d{4}-\d{2}-\d{2}$/.test(day)?new Date(day+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):day} />
+                    <YAxis width={46} allowDecimals={false} stroke="#9ab6cd" tickLine={false} />
                     <Tooltip
                       contentStyle={{
                         background: "#0b1d34",
@@ -1083,119 +1135,31 @@ export default function App() {
                     />
                     <Area
                       type="monotone"
-                      dataKey="shipments"
-                      stroke="#219eff"
+                      dataKey="shipments" dot={trend.length<=12} name="Shipments"
+                      stroke="#52adff"
                       fill="url(#blueArea)"
                       strokeWidth={2.5}
                     />
                     <Area
                       type="monotone"
-                      dataKey="delivered"
-                      stroke="#00dc8b"
-                      fill="transparent"
+                      dataKey="delivered" dot={trend.length<=12} name="Delivered"
+                      stroke="#36efbc"
+                      fill="#16dca4" fillOpacity={0.08}
                       strokeWidth={2.5}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               </article>
-              <article className="panel chart-panel">
-                <div className="panel-head">
-                  <div>
-                    <h3>Top 10 Hubs by Shipment Volume</h3>
-                    <p>Valid shipments by hub</p>
-                  </div>
-                  <MapPin size={18} />
-                </div>
-                {/* YRL Hub Chart Premium */}
-<div style={{width:"100%",overflowX:"auto"}}>
-  <div style={{
-    minWidth:Math.max(420,...hubData.map(x=>String(x.hub).length*7+280))
-  }}>
-    <ResponsiveContainer
-      width="100%"
-      height={Math.max(230,hubData.length*39+40)}
-    >
-      <BarChart
-        data={hubData}
-        layout="vertical"
-        barGap={4}
-        barCategoryGap="20%"
-        margin={{top:12,right:65,left:5,bottom:8}}
-      >
-        <CartesianGrid
-          stroke="#1b3552"
-          strokeDasharray="4 4"
-          horizontal={false}
-        />
-
-        <XAxis
-          type="number"
-          stroke="#8ca4bf"
-          allowDecimals={false}
-          tick={{fontSize:11}}
-          axisLine={false}
-          tickLine={false}
-        />
-
-        <YAxis
-          type="category"
-          dataKey="hub"
-          width={Math.max(125,...hubData.map(x=>String(x.hub).length*7+18))}
-          interval={0}
-          tick={{fill:"#d3e5f7",fontSize:11,fontFamily:"monospace"}}
-          tickLine={false}
-          axisLine={false}
-        />
-
-        <Tooltip
-          cursor={{fill:"#ffffff08"}}
-          contentStyle={{
-            background:"#091d32",
-            border:"1px solid #27618b",
-            borderRadius:12,
-            fontSize:13
-          }}
-          labelStyle={{color:"#ffffff",fontWeight:700}}
-        />
-
-        <Bar
-          dataKey="shipments"
-          name="Total Shipments"
-          fill="#169fff"
-          barSize={12}
-          radius={[0,6,6,0]}
-          animationDuration={800}
-          label={{
-            position:"right",
-            fill:"#83d4ff",
-            fontSize:11
-          }}
-        />
-
-        <Bar
-          dataKey="delivered"
-          name="Delivered"
-          fill="#00e6a0"
-          barSize={10}
-          radius={[0,6,6,0]}
-          animationDuration={800}
-          label={{
-            position:"right",
-            fill:"#60ffca",
-            fontSize:11
-          }}
-        />
-      </BarChart>
-    </ResponsiveContainer>
-  </div>
-</div>
-                <div className="chart-key">
-                  <span>
-                    <i className="blue" /> Total shipments
-                  </span>
-                  <span>
-                    <i className="green" /> Delivered
-                  </span>
+              <article className="panel cr-hubs">
+                <div className="panel-head"><div><h3>Hub performance</h3><p>Delivery rate · top 10 hubs by valid shipment volume</p></div><MapPin size={18}/></div>
+                <div className="cr-list">
+                {hubData.length===0&&<p>No hubs match these filters.</p>}
+                {hubData.map(({hub,shipments,delivered})=>{
+                  const score=100*delivered/shipments;
+                  return <button key={hub} title={hub+" · "+delivered+" of "+shipments+" delivered"} onClick={()=>{setHub(hub); setAgent("All Agents");setActive("Hub Performance")}}>
+                    <span>{hub}</span><i><em style={{width:score+"%"}}/></i><strong>{score.toFixed(1)}%</strong>
+                  </button>
+                })}
                 </div>
               </article>
             </section>
@@ -1660,7 +1624,7 @@ active === "Shipments" ? (
     </span>
   </div>
 </div>
-              {!filtered.length && (
+              {!filteredShipments.length && (
                 <div className="empty">
                   No records match the selected filters.
                 </div>
@@ -1674,7 +1638,7 @@ active === "Shipments" ? (
             </div>
           </section>
 ) : (
-<YRLModules
+<YRLModules isDemo={demoMode} key={String(demoMode)}
  view={active}
  data={filteredShipments}
  conflicts={filteredConflicts}
@@ -1694,7 +1658,7 @@ active === "Shipments" ? (
 
 
 
-function YRLModules({view,data,conflicts,dateFn}){
+function YRLModules({view,data,conflicts,dateFn,isDemo}){
 
  const summary=useMemo(()=>{
   const hubs=new Map();
@@ -1824,7 +1788,7 @@ function YRLModules({view,data,conflicts,dateFn}){
 
   const link=document.createElement("a");
   link.href=url;
-  link.download="YRL_"+title+".csv";
+  link.download=(isDemo?"YRL_DEMO_":"YRL_")+title+".csv";
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
@@ -2285,7 +2249,7 @@ function draw(){
   return ()=>{window.removeEventListener("yrl-sky",syncSky);observer.disconnect();renderer.setAnimationLoop(null);ro.disconnect();el.onpointerdown=el.onpointermove=el.onlostpointercapture=el.onkeydown=el.ondblclick=null;
    scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});texture.dispose();renderer.dispose();renderer.domElement.remove();delete el.dataset.ready}
  },[]);
- return <div className="yrl-showroom" ref={mount} tabIndex={0} role="group" aria-label="YRL 3D truck. Drag or use arrow keys to rotate. Home to reset."><span>YRL · Logistics</span></div>
+ return <div className="yrl-showroom" ref={mount} tabIndex={0} role="group" aria-label="YRL 3D truck. Drag or use arrow keys to rotate. Home to reset."><span>3D requires WebGL. Close 3D to return to the warehouse.</span></div>
 }
 
 function yrlLocalRows(op,value){
@@ -2309,7 +2273,7 @@ function YrlLocalControls({rows,name,loadRows,loadName}){
  const [msg,note]=yrlState("Checking browser storage")
  const [busy,wait]=yrlState(true)
  const [saved,remember]=yrlState("")
- const [night,toggle]=yrlState(()=>document.documentElement.dataset.yrlSky==="night")
+
  const latest=yrlRef(null)
  latest.current={rows,name}
  yrlEffect(()=>{
@@ -2351,8 +2315,7 @@ function YrlLocalControls({rows,name,loadRows,loadName}){
  @media(prefers-reduced-motion:reduce){.yrlExtras [role=status]:before{animation:none!important}}
  @media print{.yrlExtras{display:none}}
  `}</style>
- <button type="button" onClick={()=>{document.documentElement.dataset.yrlSky=night?"day":"night";toggle(!night);window.dispatchEvent(new Event("yrl-sky"))}}>{night?"Day drive":"Night drive"}</button>
- <button type="button" disabled={busy||!rows?.length||!name} onClick={()=>save(false)}>Save data on this device</button>
+ {name&&<button type="button" disabled={busy||!rows?.length} onClick={()=>save(false)}>Save data on this device</button>}
  {saved&&<><button type="button" disabled={busy} onClick={()=>save(true)}>Forget saved data</button><span>Saved copy · {saved}</span></>}
  <span role="status" aria-busy={busy}>{msg}</span>
  </div>
@@ -2502,4 +2465,5 @@ const YRL_AGENT_CSS=
 ".ag-table th{position:sticky;top:0;background:#12304a;color:#a8c1db;z-index:2}"+
 ".ag-table tr:hover{background:#11354e}"+
 "@media(max-width:700px){.ag-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-cards article,.ag-panel{padding:14px}.ag-summary{grid-template-columns:1fr}.ag-tools>*{width:100%}.ag-cards strong{font-size:24px}.ag-panel h2{font-size:20px}}";
+
 
