@@ -1,4 +1,4 @@
-﻿import GrasTech from "./GrasTech";
+import GrasTech from "./GrasTech";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -212,10 +212,6 @@ function LaptopExplorer({close}:{close:()=>void}){
    });
   }
 
-  setStep(0);
-  setQuery("");
-  setName("");
-  setEmail("");
 
   type(search,setQuery,1800,95);
 
@@ -245,6 +241,10 @@ function LaptopExplorer({close}:{close:()=>void}){
  },[closing,close]);
 
  function replay(){
+  setStep(0);
+  setQuery("");
+  setName("");
+  setEmail("");
   setManual(false);
   setRun(r=>r+1);
  }
@@ -995,10 +995,10 @@ function SoftwareEngineer(){
 
           <div className="se-stack tech-stack">
  {[
-  <SiMongodb color="#38cd62"/>,
-  <SiExpress color="#ffffff"/>,
-  <FaReact color="#00ddff"/>,
-  <FaNodeJs color="#85db54"/>
+  <SiMongodb key="mongodb" color="#38cd62"/>,
+  <SiExpress key="express" color="#ffffff"/>,
+  <FaReact key="react" color="#00ddff"/>,
+  <FaNodeJs key="nodejs" color="#85db54"/>
  ].map((icon,i)=>(
   <button
    key={i}
