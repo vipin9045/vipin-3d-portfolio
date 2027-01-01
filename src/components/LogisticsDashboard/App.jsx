@@ -1,4 +1,4 @@
-import {useEffect as apUseEffect,useRef as apUseRef} from "react";
+import {useRef as apUseRef} from "react";
 import {useRef as yrlRef,useEffect as yrlEffect} from "react";
 import * as YrlThree from "three";
 import {RoundedBoxGeometry as YrlRounded} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -7,10 +7,7 @@ import {Truck as YrlVan} from "lucide-react";
 import { normalizeCPD } from "./dateUtils";
 import { analyzeShipments } from "./shipmentAnalytics";
 import { cleanShipmentData } from "./dataCleaning";
-import { importExcel } from "./excelImport";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
-import gsap from "gsap";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -19,10 +16,6 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
   PieChart,
   Pie,
   Cell,
@@ -31,8 +24,6 @@ import {
   LayoutDashboard,
   Truck,
   PackageCheck,
-  Clock3,
-  RotateCcw,
   ChartNoAxesCombined,
   MapPin,
   CalendarDays,
@@ -40,299 +31,12 @@ import {
   Download,
   Filter,
   Activity,
-  Boxes,
   Route,
   ChevronDown,
-  ArrowUpRight,
   Menu,
   X,
 } from "lucide-react";
 
-const seed = [
-  {
-    id: "YRL-9001",
-    hub: "Badaun",
-    route: "Badaun → Delhi",
-    date: "2026-12-01",
-    shift: "Morning",
-    status: "Delivered",
-    reason: "—",
-    revenue: 18500,
-    cost: 12600,
-    truck: "32 FT Container",
-    driver: "Amit",
-  },
-  {
-    id: "YRL-9002",
-    hub: "Ujhani",
-    route: "Ujhani → Lucknow",
-    date: "2026-12-02",
-    shift: "Evening",
-    status: "In Transit",
-    reason: "—",
-    revenue: 14200,
-    cost: 9900,
-    truck: "20 FT Container",
-    driver: "Rohit",
-  },
-  {
-    id: "YRL-9003",
-    hub: "Bareilly",
-    route: "Bareilly → Noida",
-    date: "2026-12-03",
-    shift: "Morning",
-    status: "Pending",
-    reason: "Customer unavailable",
-    revenue: 9800,
-    cost: 7100,
-    truck: "14 FT Truck",
-    driver: "Sanjay",
-  },
-  {
-    id: "YRL-9004",
-    hub: "Badaun",
-    route: "Badaun → Agra",
-    date: "2026-12-04",
-    shift: "Evening",
-    status: "Delivered",
-    reason: "—",
-    revenue: 16400,
-    cost: 11100,
-    truck: "32 FT Container",
-    driver: "Deepak",
-  },
-  {
-    id: "YRL-9005",
-    hub: "Ujhani",
-    route: "Ujhani → Delhi",
-    date: "2026-12-05",
-    shift: "Morning",
-    status: "Returned",
-    reason: "Address issue",
-    revenue: 11200,
-    cost: 8700,
-    truck: "Open Truck",
-    driver: "Vikas",
-  },
-  {
-    id: "YRL-9006",
-    hub: "Bareilly",
-    route: "Bareilly → Lucknow",
-    date: "2026-12-06",
-    shift: "Evening",
-    status: "Delivered",
-    reason: "—",
-    revenue: 15300,
-    cost: 10300,
-    truck: "20 FT Container",
-    driver: "Nitin",
-  },
-  {
-    id: "YRL-9007",
-    hub: "Badaun",
-    route: "Badaun → Noida",
-    date: "2026-12-07",
-    shift: "Morning",
-    status: "Pending",
-    reason: "Vehicle delay",
-    revenue: 13200,
-    cost: 9200,
-    truck: "17 FT Truck",
-    driver: "Amit",
-  },
-  {
-    id: "YRL-9008",
-    hub: "Ujhani",
-    route: "Ujhani → Agra",
-    date: "2026-12-08",
-    shift: "Evening",
-    status: "Delivered",
-    reason: "—",
-    revenue: 12100,
-    cost: 8300,
-    truck: "14 FT Truck",
-    driver: "Rohit",
-  },
-  {
-    id: "YRL-9009",
-    hub: "Bareilly",
-    route: "Bareilly → Delhi",
-    date: "2026-12-09",
-    shift: "Morning",
-    status: "In Transit",
-    reason: "—",
-    revenue: 19600,
-    cost: 13200,
-    truck: "32 FT Container",
-    driver: "Sanjay",
-  },
-  {
-    id: "YRL-9010",
-    hub: "Badaun",
-    route: "Badaun → Lucknow",
-    date: "2026-12-10",
-    shift: "Evening",
-    status: "Delivered",
-    reason: "—",
-    revenue: 14700,
-    cost: 9800,
-    truck: "20 FT Container",
-    driver: "Deepak",
-  },
-  {
-    id: "YRL-9011",
-    hub: "Ujhani",
-    route: "Ujhani → Noida",
-    date: "2026-12-11",
-    shift: "Morning",
-    status: "Pending",
-    reason: "Documentation",
-    revenue: 10500,
-    cost: 7600,
-    truck: "Open Truck",
-    driver: "Vikas",
-  },
-  {
-    id: "YRL-9012",
-    hub: "Bareilly",
-    route: "Bareilly → Agra",
-    date: "2026-12-12",
-    shift: "Evening",
-    status: "Delivered",
-    reason: "—",
-    revenue: 13800,
-    cost: 9400,
-    truck: "17 FT Truck",
-    driver: "Nitin",
-  },
-];
-const trend = [
-  { day: "Mon", shipments: 32, delivered: 28 },
-  { day: "Tue", shipments: 38, delivered: 35 },
-  { day: "Wed", shipments: 34, delivered: 30 },
-  { day: "Thu", shipments: 46, delivered: 42 },
-  { day: "Fri", shipments: 41, delivered: 37 },
-  { day: "Sat", shipments: 53, delivered: 49 },
-  { day: "Sun", shipments: 48, delivered: 44 },
-];
-const money = (n) => "₹" + (n / 100000).toFixed(2) + "L";
-function ThreeBackdrop() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      55,
-      el.clientWidth / el.clientHeight,
-      0.1,
-      100,
-    );
-    camera.position.set(0, 2.6, 8);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.setSize(el.clientWidth, el.clientHeight);
-    el.appendChild(renderer.domElement);
-    scene.add(new THREE.AmbientLight(0x8bbcff, 1.7));
-    const light = new THREE.PointLight(0x00d98a, 25);
-    light.position.set(2, 4, 3);
-    scene.add(light);
-    const road = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 5),
-      new THREE.MeshStandardMaterial({
-        color: 0x0b2037,
-        roughness: 0.7,
-        metalness: 0.2,
-      }),
-    );
-    road.rotation.x = -Math.PI / 2;
-    road.position.y = -1.1;
-    scene.add(road);
-    for (let i = 0; i < 13; i++) {
-      const line = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.018, 0.045),
-        new THREE.MeshBasicMaterial({ color: 0x18b9ff }),
-      );
-      line.position.set(-6 + i, -0.07, -0.1);
-      scene.add(line);
-    }
-    const group = new THREE.Group();
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(2.2, 0.72, 0.9),
-      new THREE.MeshStandardMaterial({
-        color: 0x087cbd,
-        metalness: 0.55,
-        roughness: 0.3,
-      }),
-    );
-    body.position.set(0, -0.35, 0);
-    group.add(body);
-    const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(0.7, 0.62, 0.86),
-      new THREE.MeshStandardMaterial({
-        color: 0x0ed28a,
-        metalness: 0.4,
-        roughness: 0.3,
-      }),
-    );
-    cabin.position.set(1.25, -0.3, 0);
-    group.add(cabin);
-    for (const x of [-0.65, 0.95, 1.55]) {
-      const wheel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.22, 0.13, 24),
-        new THREE.MeshStandardMaterial({ color: 0x101722, roughness: 0.8 }),
-      );
-      wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(x, -0.83, 0.48);
-      group.add(wheel);
-      const w2 = wheel.clone();
-      w2.position.z = -0.48;
-      group.add(w2);
-    }
-    group.position.set(0.3, 0, 0);
-    scene.add(group);
-    const particles = new THREE.Group();
-    for (let i = 0; i < 90; i++) {
-      const p = new THREE.Mesh(
-        new THREE.SphereGeometry(0.018, 8, 8),
-        new THREE.MeshBasicMaterial({
-          color: i % 2 ? 0x16aaff : 0x00e995,
-          transparent: true,
-          opacity: 0.7,
-        }),
-      );
-      p.position.set(
-        (Math.random() - 0.5) * 13,
-        Math.random() * 3 - 1,
-        (Math.random() - 0.5) * 4,
-      );
-      particles.add(p);
-    }
-    scene.add(particles);
-    let frame;
-    const animate = () => {
-      frame = requestAnimationFrame(animate);
-      group.position.x = Math.sin(Date.now() * 0.00045) * 0.35;
-      group.rotation.y = Math.sin(Date.now() * 0.0003) * 0.04;
-      particles.rotation.y += 0.0005;
-      renderer.render(scene, camera);
-    };
-    animate();
-    const resize = () => {
-      camera.aspect = el.clientWidth / el.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(el.clientWidth, el.clientHeight);
-    };
-    window.addEventListener("resize", resize);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      renderer.dispose();
-      el.removeChild(renderer.domElement);
-    };
-  }, []);
-  return <div className="three-bg" ref={ref} />;
-}
 
 import { Upload, Users, Box, AlertTriangle, Moon, Sun, X as CloseScene, Warehouse, CircleCheck, Package } from "lucide-react";
 import "./ControlRoom.css";
@@ -416,11 +120,8 @@ function ControlScene({total, delivered, onOpen, locations}){
 
 export default function App() {
   const [hub, setHub] = useState("All Hubs"),
-    [shift, setShift] = useState("All Shifts"),
     [status, setStatus] = useState("All Status"),
-    [range, setRange] = useState("7D"),
     [active, setActive] = useState("Overview"),
-    [rows, setRows] = useState(seed),
     [search, setSearch] = useState(""),
     [mobile, setMobile] = useState(false),[yrlFiltersOpen,setYrlFiltersOpen]= useState(false);
   const [parentHub, setParentHub] = useState("All Parent Hubs");
@@ -428,7 +129,6 @@ export default function App() {
   const [cpdFrom, setCpdFrom] = useState("");
   const [cpdTo, setCpdTo] = useState("");
   const [sourceRows, setUploadedData] = useState([]);
-  const [dataQuality, setDataQuality] = useState(null);
   const [fileName, setFileName] = useState("");
   const [uploadError, setUploadError] = useState("");
   const [demoMode, showDemo] = useState(false);
@@ -438,7 +138,7 @@ export default function App() {
     showDemo(demo);
     setParentHub("All Parent Hubs"); setHub("All Hubs"); setAgent("All Agents");
     setCpdFrom(""); setCpdTo(""); setStatus("All Status"); setSearch("");
-    setShipPage(1); setShift("All Shifts"); setRange("7D");
+    setShipPage(1);
     setUploadError("");
   }
   const filterOptions = useMemo(() => {
@@ -491,25 +191,7 @@ export default function App() {
   }, [shipmentAnalysis, parentHub, hub, agent, status, search, cpdFrom, cpdTo]);
 
   useEffect(() => {
-    console.log("Filtered Shipments:", filteredShipments.length);
   }, [filteredShipments]);
-  const filtered = useMemo(() => {
-    const latestDate = Math.max(...rows.map((r) => Date.parse(r.date)));
-
-    const days = parseInt(range, 10);
-    const cutoff = latestDate - (days - 1) * 86400000;
-
-    return rows.filter(
-      (r) =>
-        Date.parse(r.date) >= cutoff &&
-        (hub === "All Hubs" || r.hub === hub) &&
-        (shift === "All Shifts" || r.shift === shift) &&
-        (status === "All Status" || r.status === status) &&
-        `${r.id} ${r.route} ${r.driver}`
-          .toLowerCase()
-          .includes(search.toLowerCase()),
-    );
-  }, [rows, hub, shift, status, search, range]);
   const trend = useMemo(() => {
     const map = new Map();
 
@@ -535,13 +217,6 @@ export default function App() {
 
     return [...map.values()].sort((a, b) => a.day.localeCompare(b.day));
   }, [filteredShipments]);
-  const total = filtered.length,
-    del = filtered.filter((x) => x.status === "Delivered").length,
-    pending = filtered.filter((x) => x.status === "Pending").length,
-    returns = filtered.filter((x) => x.status === "Returned").length,
-    transit = filtered.filter((x) => x.status === "In Transit").length,
-    rev = filtered.reduce((a, b) => a + b.revenue, 0),
-    cost = filtered.reduce((a, b) => a + b.cost, 0);
   const filteredConflicts = shipmentAnalysis.conflictingShipments.filter(
     (group) =>
       group.some((row) => {
@@ -615,12 +290,8 @@ export default function App() {
       .slice(0, 10);
   }, [filteredShipments]);
 
-  const causes = Object.entries(
-    filtered
-      .filter((x) => x.status === "Pending" || x.status === "Returned")
-      .reduce((a, x) => ((a[x.reason] = (a[x.reason] || 0) + 1), a), {}),
-  ).map(([name, value]) => ({ name, value }));
-    const liveAnalytics = useMemo(() => {
+    const conflictCount = filteredConflicts.length;
+  const shipmentMetrics = useMemo(() => {
     const agents = new Map();
     const statuses = new Map();
 
@@ -679,21 +350,27 @@ export default function App() {
       }));
 
     const valid = filteredShipments.length;
-    const conflicts = filteredConflicts.length;
-    const count = valid + conflicts;
 
     return {
       topAgents,
       statusData,
       valid,
-      conflicts,
-      count,
       missingAgent,
       missingHub,
       missingCPD,
-      quality: count ? (valid/count*100).toFixed(2) : null
     };
-  }, [filteredShipments, filteredConflicts]);
+  }, [filteredShipments]);
+
+  const totalCount = shipmentMetrics.valid + conflictCount;
+
+  const liveAnalytics = {
+    ...shipmentMetrics,
+    conflicts: conflictCount,
+    count: totalCount,
+    quality: totalCount
+      ? (shipmentMetrics.valid / totalCount * 100).toFixed(2)
+      : null
+  };
 
   const [shipPage, setShipPage] = useState(1);
   const [shipLimit, setShipLimit] = useState(25);
@@ -803,11 +480,11 @@ export default function App() {
     try {
       setUploadError("");
 
+      const { importExcel } = await import("./excelImport");
       const records = await importExcel(file);
       const result = cleanShipmentData(records);
 
       setUploadedData(result.cleanedRows);
-      setDataQuality(result);
       setFileName(file.name); showDemo(false); setShipPage(1);
       setParentHub("All Parent Hubs"); setHub("All Hubs"); setAgent("All Agents");
       setCpdFrom("");setCpdTo("");setStatus("All Status");setSearch("");
@@ -824,30 +501,6 @@ export default function App() {
     } finally {
       event.target.value = "";
     }
-  }
-  function addDemo() {
-    const id = "YRL-" + (9020 + rows.length);
-    setRows([
-      {
-        id,
-        hub: hub === "All Hubs" ? "Badaun" : hub,
-        route: "Badaun → Delhi",
-        date: "2026-12-25",
-        shift: "Morning",
-        status: "Delivered",
-        reason: "—",
-        revenue: 15000,
-        cost: 10000,
-        truck: "20 FT Container",
-        driver: "Demo Driver",
-      },
-      ...rows,
-    ]);
-    gsap.fromTo(
-      ".kpi",
-      { scale: 0.98 },
-      { scale: 1, duration: 0.35, stagger: 0.06 },
-    );
   }
   const nav = [
     ["Overview", LayoutDashboard],
@@ -1025,8 +678,6 @@ export default function App() {
               setCpdFrom("");
               setCpdTo("");
               setSearch("");
-              setShift("All Shifts");
-              setRange("7D");
             }}
           >
             Reset
@@ -1901,7 +1552,7 @@ return (<div className="yvwrap" style={{
   </div>
  );
 }
-function YrlVisuals({view,panels,states,selected,choose,download}){
+function YrlVisuals({view,panels,states,download}){
  const [mode,setMode]=yrlState("All");
  const [paused,pause]=yrlState(false);
  const [query,setQuery]=yrlState("");
@@ -1909,8 +1560,7 @@ function YrlVisuals({view,panels,states,selected,choose,download}){
  const rows=panels[0]?.[2]||[];
  const exceptions=states.filter(([s,n])=>n>0&&/undeliver|reject|return|pending|cancel|fail|rto/i.test(s)).sort((a,b)=>b[1]-a[1]);
  const total=exceptions.reduce((s,r)=>s+Number(r[1]),0);
- let acc=0;
- const ranked=exceptions.map(([label,n])=>({label,n:Number(n),cum:(acc+=Number(n))*100/total}));
+ const ranked=exceptions.map(([label,n],i)=>({label,n:Number(n),cum:total?exceptions.slice(0,i+1).reduce((sum,r)=>sum+Number(r[1]),0)*100/total:0}));
  const links=rows.map(([label,n])=>{
   const [a,b]=String(label).split(/\s*(?:→|->)\s*/);
   const type=!a||!b||[a,b].some(s=>/^(unknown|unassigned|n\/a)$/i.test(s))?"Unknown":a.toLowerCase()===b.toLowerCase()?"Same hub":"Cross-hub";
@@ -2275,7 +1925,7 @@ function YrlLocalControls({rows,name,loadRows,loadName}){
  const [saved,remember]=yrlState("")
 
  const latest=yrlRef(null)
- latest.current={rows,name}
+ yrlEffect(()=>{latest.current={rows,name}},[rows,name])
  yrlEffect(()=>{
   let live=true
   const cancel=()=>{live=false;wait(false);note("")}
@@ -2372,7 +2022,11 @@ function YRLAgentDashboard({rows,dateFn}){
  const open=a=>{pick(a?.key||"");clear();requestAnimationFrame(()=>ref.current?.scrollIntoView({block:"start"}))};
  const drill=k=>{group(k);select("");go(0);find("");detail.current?.scrollIntoView({block:"start"})};
  const reset=()=>{search("");pick("");clear();order("n");setMin(1);move(0)};
- apUseEffect(()=>{pick("");clear();move(0)},[rows]);
+ const [previousRows,setPreviousRows]=useState(rows);
+ if(previousRows!==rows){
+  setPreviousRows(rows);
+  pick("");clear();move(0);
+ }
  function printOne(){
   if(!active)return;
   const w=window.open("","_blank");if(!w){alert("Allow pop-ups to print this report.");return}
