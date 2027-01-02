@@ -952,7 +952,14 @@ function SoftwareEngineer(){
         <Link to="/" className="se-brand">
           VK. <small>VIPIN KUMAR SINGH</small>
         </Link>
-        <Link to="/" className="se-home">← Back to Home</Link>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <a className="se-home" href="/resumes/index.html#software-engineer" style={{ padding: "9px 12px", fontSize: 14 }}>
+            Resume
+          </a>
+          <Link to="/" className="se-home" style={{ padding: "9px 12px", fontSize: 14 }}>
+            ← Home
+          </Link>
+        </div>
       </header>
 
       <section className="se-hero">

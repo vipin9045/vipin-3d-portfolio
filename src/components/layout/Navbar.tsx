@@ -42,7 +42,7 @@ function Navbar() {
 
         <span className="doom-divider" />
 
-        <a href="#resume" onClick={() => setMenuOpen(false)}>
+        <a href="/resumes/index.html" onClick={() => setMenuOpen(false)}>
           Resume
         </a>
 

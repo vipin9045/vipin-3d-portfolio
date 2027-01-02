@@ -18,9 +18,14 @@ function DataAnalyst() {
           VK<span>.</span>
         </Link>
 
-        <Link to="/" className="back-home">
-          ← Back to Home
-        </Link>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <a className="back-home" href="/resumes/index.html#data-analyst" style={{ padding: "9px 12px", fontSize: 14 }}>
+            Resume
+          </a>
+          <Link to="/" className="back-home" style={{ padding: "9px 12px", fontSize: 14 }}>
+            ← Home
+          </Link>
+        </div>
       </header>
       <AnalystChart />
       <DonutChart />
